@@ -186,7 +186,7 @@ class Char:
     def _hair(s,style,hm,hair):
         rnd=random.Random(sum(map(ord,hair+style))); n=s.neck
         if style=='curly':
-            box((.66,.56,.26),(0,.05,.6),hm,.11,n,seg=5); box((.67,.24,.4),(0,.2,.38),hm,.08,n,seg=5)
+            box((.72,.64,.24),(0,.01,.64),hm,.11,n,seg=5); box((.67,.24,.4),(0,.2,.38),hm,.08,n,seg=5)
             for i in range(150):
                 u=rnd.random()*6.283; v=rnd.uniform(.05,1); r=.36*math.sqrt(v); x,y=math.cos(u)*r*1.05,math.sin(u)*r*.95+.03; z=.76-.2*v-(.2*v*rnd.random() if y>0 else 0)
                 ball((.14,.14,.14),(x,y,z),hm,n,seg=10)
@@ -206,7 +206,7 @@ class Char:
             tube(pts,.062,hm,n,[.7,1,1.05,.9,.35])
     def face(s,mood='neutral',open=0,blink=0,look=(0,0)):
         # brow tilt (+ = angry), brow raise, sclera size, pupil size
-        t,r,w,p=dict(neutral=(0,0,0,1),happy=(-4,.02,0,1),worried=(-20,.025,0,1),angry=(20,-.03,0,1),shock=(-14,.085,1,.62),excited=(-8,.07,.85,.85),smug=(6,0,0,1))[mood]
+        t,r,w,p=dict(neutral=(0,0,0,1),happy=(-3,.035,0,1),worried=(-20,.025,0,1),angry=(20,-.03,0,1),shock=(-14,.085,1,.62),excited=(-8,.07,.85,.85),smug=(6,0,0,1))[mood]
         for i,k in enumerate((-1,1)):
             s.scl[i].scale=(max(w,.01),1 if w else .01,max(w,.01)*(1-blink*.95)); s.eyes[i].scale=(p,1,p*(1-blink*.92)); s.eyes[i].location=(k*.135+look[0]*.03,-.312,.37+look[1]*.03)
             s.brow[i].rotation_euler=(0,D(-k*t),0); s.brow[i].location.z=.5+r+(.015 if mood=='smug' and k>0 else 0)
@@ -280,11 +280,11 @@ def pine(loc,s,c='#2f5138'):
     r=empty(loc); r.scale=(s,)*3
     for i in range(4): cyl(.8-.17*i,1.0,(0,0,.9+.55*i),mat(c,.95),r,r2=.04,seg=9,bev=0)
 def house(loc,yaw,c,door='#8a2a20',lit=0,w=4.6):
-    r=empty(loc,rot=(0,0,yaw)); cl=mat(c,.7,kind='clap',scale=1.5,bump=.5); wh=mat('#eee8da',.6); rf=mat('#4a4e58',.9,kind='noise',c2='#353840',scale=12)
+    r=empty(loc,rot=(0,0,yaw)); cl=mat(c,.7,kind='clap',scale=1.5,bump=.5); wh=mat('#eee8da',.6); rf=mat('#eef3fb',.8,kind='noise',c2='#cdd9ec',scale=2.5,bump=.5)
     box((w,4,3.9),(0,2,1.95),cl,.02,r)
     me=bpy.data.meshes.new('r'); a=w/2+.25
     me.from_pydata([(-a,-.3,3.85),(a,-.3,3.85),(a,4.3,3.85),(-a,4.3,3.85),(-a,2,5.5),(a,2,5.5)],[],[(0,1,5,4),(2,3,4,5),(0,4,3),(1,2,5),(0,3,2,1)]); _obj('r',me,r,(0,0,0),(0,0,0),rf)
-    box((w+.3,.12,.16),(0,-.25,3.85),wh,.02,r); box((w+.2,1.4,.2),(0,-.7,.1),mat('#a08a6c',.7,kind='planks',c2='#8d775b',scale=1),.02,r); box((w+.3,1.5,.12),(0,-.7,2.45),wh,.02,r); box((1.2,.5,.1),(0,-1.6,.05),wh,.02,r)
+    box((w+.3,.12,.16),(0,-.25,3.85),wh,.02,r); box((w+.2,1.4,.2),(0,-.7,.1),mat('#a08a6c',.7,kind='planks',c2='#8d775b',scale=1),.02,r); box((w+.3,1.5,.12),(0,-.7,2.45),wh,.02,r); box((w+.34,1.54,.13),(0,-.7,2.56),rf,.05,r); box((1.2,.5,.1),(0,-1.6,.05),wh,.02,r)
     for x in(-w/2,-.75,.75,w/2): box((.12,.12,2.3),(x,-1.3,1.3),wh,.02,r)
     for sgn in(-1,1):
         for z in(.95,.3): box((w/2-.75,.06,.06),(sgn*(w/4+.375),-1.3,z),wh,.01,r)
@@ -294,7 +294,7 @@ def house(loc,yaw,c,door='#8a2a20',lit=0,w=4.6):
         box((ww+.2,.08,hh+.2),(x,-.02,z),wh,.02,r); box((ww,.1,hh),(x,-.03,z),gl,.005,r); box((.04,.12,hh),(x,-.035,z),wh,0,r); box((ww,.12,.04),(x,-.035,z),wh,0,r)
     for x in(-w*.32,w*.32): win(x,1.35); win(x,3.1)
     win(0,3.1); box((1.15,.08,2.15),(0,-.02,1.25),wh,.02,r)
-    box((.9,.02,2.0),(0,-.06,1.2),mat('#120d0a',.9),0,r); d=empty((-.45,-.09,.2),r); box((.9,.07,2.0),(.45,0,1.0),mat(door,.45),.02,d); ball((.08,.08,.08),(.8,-.06,.95),mat('#c8963c',.25,.9),d,seg=12); r_=r; r_['d']=1; return r,d
+    box((.9,.02,2.0),(0,-.06,1.2),mat('#120d0a',.9),0,r); d=empty((-.45,-.09,.2),r); box((.9,.07,2.0),(.45,0,1.0),mat(door,.45),.02,d); ball((.08,.08,.08),(.8,-.06,.95),mat('#c8963c',.25,.9),d,seg=12); return r,d
 def car(loc,yaw,c):
     r=empty(loc,rot=(0,0,yaw)); p=mat(c,.22,.15); gl=mat('#1c2a36',.05,.3); dk=mat('#15161a',.7)   # drives toward -Y
     body=empty((0,0,0),r); box((1.9,4.0,.62),(0,0,.66),p,.14,body,seg=4); box((1.62,2.0,.62),(0,.25,1.2),p,.16,body,seg=4,taper=.86); box((1.46,2.04,.4),(0,.25,1.2),gl,.08,body,taper=.9); box((1.66,1.5,.4),(0,.28,1.2),gl,.08,body,taper=.9)
@@ -351,7 +351,7 @@ def room(day=True):
     g['ceil']=light('AREA',(0,-.2,3.52),120 if day else 62,'#ffe0b4' if day else '#ffcf98',.9)
     g['key']=light('AREA',(-1.8,-3.2,3.0),105 if day else 38,'#ffeed8' if day else '#ffdcb8',1.6,target=(0,.3,1.5))
     # outside
-    gr=mat('#6fa04a' if day else '#223048',.95,kind='noise',c2='#5a8a3c' if day else '#1a2640',scale=3); box((40,24,.1),(0,15,-.15),gr,0)
+    gr=mat('#6fa04a' if day else '#c3d2ee',.95,kind='noise',c2='#5a8a3c' if day else '#8fa6d0',scale=3); box((40,24,.1),(0,15,-.15),gr,0)
     house((3.6,10,0),0,'#9db7c9' if day else '#4a6078',lit=not day); house((-3.2,10,0),0,'#d9c48a' if day else '#6a5f58','#234a36',lit=not day); tree((1.0,7.2,0),1.0,'#4f8a3a' if day else '#25402c')
     if day:
         world('#6fb2ee',1.0,'#d6ecff'); light('SUN',(4,8,8),3.2,'#fff0d2',2,target=(0,-2,0))
@@ -360,26 +360,63 @@ def room(day=True):
         world('#070d26',1.0,'#1b2c5e'); g['win']=light('AREA',(1.65,2.95,2.0),30,'#4f7bff',1.4); g['win'].rotation_euler=(D(-90),0,0)
     g['win'].visible_camera=False; g['ceil'].visible_camera=False; g['key'].visible_camera=False
     return g
+def bare(loc,sc=1,seed=0):
+    r=empty(loc); r.scale=(sc,)*3; m=mat('#3a2c26',.9); sn=mat('#eef3fb',.8); rn=random.Random(seed)
+    tube([(0,0,0),(.05,0,1),(0,.05,1.9)],.13,m,r,[1,.8,.55])
+    for i in range(9):
+        a=i*2.4+rn.random(); z=1.1+i*.1; L=rn.uniform(.8,1.4); ca,sa=math.cos(a),math.sin(a); p=[(0,0,z),(ca*L*.5,sa*L*.5,z+.5*L),(ca*L,sa*L,z+L*1.15)]
+        tube(p,.05,m,r,[1,.7,.25]); tube([(x,y,q+.045) for x,y,q in p],.03,sn,r,[1,.8,.3])
+        for k in(-1,1): tube([p[1],(ca*L*.7+k*.25*sa,sa*L*.7-k*.25*ca,z+L*.9)],.028,m,r,[1,.3])
+def spruce(loc,sc=1):
+    r=empty(loc); r.scale=(sc,)*3; g=mat('#1f3d33',.95,kind='noise',c2='#142a24',scale=9); sn=mat('#e9f0fb',.8); cyl(.12,.7,(0,0,.35),mat('#3a2c26',.9),r)
+    for i in range(4): cyl(.95-.2*i,1.0,(0,0,.95+.6*i),g,r,r2=.05,seg=12,bev=0); cyl(.7-.17*i,.62,(0,0,1.17+.6*i),sn,r,r2=.03,seg=12,bev=0)
+SNOW=[]
+def snowfall(T,cam):
+    """flakes live in a world-space box that wraps around the camera"""
+    f=cam.matrix_world.to_quaternion()@Vector((0,0,-1)) if 0 else Euler(cam.rotation_euler).to_matrix()@Vector((0,0,-1)); c=cam.location+Vector((f.x,f.y,0)).normalized()*6.5
+    for o,(x,y,z,v,p) in SNOW:
+        X=x+.35*math.sin(T*1.3+p); Y=y+.2*math.cos(T+p); Z=z-v*T
+        q=Vector(((X-c.x+5)%10-5+c.x,(Y-c.y+6)%12-6+c.y,Z%8)); o.location=q if (q-cam.location).length>2.6 else (0,0,-5)
 def town():
-    gr=mat('#74a84e',.95,kind='noise',c2='#5c9040',scale=2.5,bump=.4); box((160,200,.1),(0,40,-.06),gr,0)
-    box((7,200,.06),(0,40,0),mat('#3c3f47',.9,kind='noise',c2='#33363d',scale=14,bump=.3),0)
-    for i in range(26): box((.16,1.8,.02),(0,-16+i*4,.035),mat('#e8b93c',.7),0)
-    sw=mat('#c9c2b2',.9,kind='noise',c2='#b8b09e',scale=8)
-    for x in(-4.7,4.7): box((2.2,200,.16),(x,40,.02),sw,.03); 
-    H=[]; cs=['#9db7c9','#e6cf92','#d98e73','#a9c29a','#efe7d6','#8fa7c4','#dba3a0','#c9b9dc']; ds=['#8a2a20','#234a36','#1f3a5c','#c27a2a']
+    """Snowy night street with a big moon at the end of the road."""
+    SNOW.clear(); sn=mat('#dfe8f7',.75,kind='noise',c2='#b9c9e6',scale=1.3,bump=.7); sb=mat('#eef4ff',.8,kind='noise',c2='#cfdcf2',scale=3,bump=.6)
+    box((160,200,.1),(0,40,-.06),sn,0); box((6.2,200,.06),(0,40,0),mat('#2a2e3a',.35,kind='noise',c2='#3d4354',scale=3,bump=.35),0)
+    for i in range(26): box((.14,1.7,.02),(0,-16+i*4,.035),mat('#d8a83a',.6),0)
+    rn=random.Random(8)
+    for x in(-1,1):
+        box((2.0,200,.14),(x*4.7,40,.03),mat('#c4d1e8',.8,kind='noise',c2='#a9b9d6',scale=5,bump=.5),.03)
+        for i in range(34): q=rn.uniform(.7,1.3); ball((.8*q,2.6,.42*q),(x*(3.35+rn.uniform(-.08,.1)),-10+i*2.1,.03),sb,seg=12)
+    H=[]; cs=['#6f8aa5','#a98f62','#9a6254','#748a6a','#a7a193','#5f7594','#96706e','#8a7f9e']; ds=['#8a2a20','#234a36','#1f3a5c','#a8641f']; wl=mat('#ffd9a0',.3,emit=14)
     for i in range(7):
-        y=2+i*7.4
-        H.append(house((-9.0,y,0),90,cs[i%8],ds[i%4])); H.append(house((9.0,y+1.5,0),-90,cs[(i+3)%8],ds[(i+1)%4]))
-        tree((-6.9,y+3.7,0),1.15); tree((6.9,y+5.2,0),1.15,'#6a9a3a' if i%2 else '#4f8a3a')
-        if i%2==0: streetlamp((-3.75,y+1.5,0),1); streetlamp((3.75,y+5,0),-1)
-    hl=mat('#5f9050',1,kind='noise',c2='#4a7a44',scale=.3)
-    for x,y,s in((-45,90,60),(10,110,80),(60,95,64),(-10,125,90)): ball((s,s*.5,s*.55),(x,y,-4),hl,seg=32)
-    # clock tower at end of the street
-    box((3,3,9),(0,58,4.5),mat('#c98a6a',.8,kind='clap',scale=1.2),.03); cyl(2.6,3,(0,58,10.5),mat('#3f5a6e',.7),r2=0,seg=4,rot=(0,0,45),bev=0); cyl(1,.2,(0,56.45,7.4),mat('#fff6dc',.5,emit=.3),rot=(90,0,0)); box((.1,.1,.75),(0,56.3,7.7),mat('#111',.5) if 0 else mat('#111111',.5),0); box((.5,.1,.1),(.22,56.3,7.4),mat('#111111',.5),0)
-    cl=mat('#ffffff',1,emit=.5); rn=random.Random(5)
-    for cx,cy,cz in((-16,80,34),(14,90,42),(-3,95,54),(26,85,30)):
-        for i in range(6): q=rn.uniform(4,8); ball((q,q*.7,q*.55),(cx+rn.uniform(-6,6),cy,cz+rn.uniform(-1,1)),cl,seg=16)
-    world('#4f9fe8',.9,'#cfe8ff'); light('SUN',(0,0,0),4.2,'#fff0d0',1.5,target=(.55,.75,-.9)); return H
+        y=2+i*7.4; H.append(house((-9.0,y,0),90,cs[i%8],ds[i%4],lit=1)); H.append(house((9.0,y+1.5,0),-90,cs[(i+3)%8],ds[(i+1)%4],lit=1))
+        (bare if i%2 else spruce)((-6.9,y+3.7,0),1.25); (spruce if i%2 else bare)((6.9,y+5.2,0),1.2)
+        if i%2==0:
+            for x,yy,fl in((-3.95,y+1.5,1),(3.95,y+5,-1)):
+                streetlamp((x,yy,0),fl,1); cyl(.35,.06,(x+.8*fl,yy,4.17),sb,r2=.1,bev=0)
+                if i<5: light('POINT',(x+.8*fl,yy,3.65),170,'#ffb868',.18)
+        if i<3:
+            for x,yy,s in((-6.9,y,1),(6.9,y+1.5,-1)): light('POINT',(x,yy,1.9),38,'#ffae58',.25)     # porch glow on the snow
+    dk=mat('#1b2a4e',1,kind='noise',c2='#13203f',scale=.3); dk2=mat('#26395f',1); tr=mat('#101c33',1)
+    for x,y,s in((-48,92,62),(52,97,66),(-6,125,84)): ball((s,s*.5,s*.5),(x,y,-4),dk2 if y>110 else dk,seg=32)
+    for i in range(46): x=rn.uniform(-42,42); cyl(rn.uniform(1.1,1.8),rn.uniform(5,9),(x,70+rn.uniform(0,10),2+abs(x)*.10),tr,r2=0,seg=7,bev=0)
+    box((3,3,9),(0,58,4.5),mat('#6a5a5c',.8,kind='clap',scale=1.2),.03); cyl(2.6,3,(0,58,10.5),sb,r2=0,seg=4,rot=(0,0,45),bev=0); cyl(1,.2,(0,56.45,7.4),mat('#ffe2a6',.5,emit=2.2),rot=(90,0,0)); bk=mat('#111111',.5); box((.1,.1,.75),(0,56.3,7.7),bk,0); box((.1,.1,.5),(-.13,56.3,7.6),bk,0,rot=(0,-30,0))
+    mo=ball((11,11,11),(13,150,47),mat('#fff3d6',1,kind='noise',c2='#e3d3ae',scale=.28,bump=0,emit=0),seg=48); mm=mo.data.materials[0]; bs=mm.node_tree.nodes['Principled BSDF']; l=bs.inputs['Base Color'].links[0]; mm.node_tree.links.new(l.from_socket,bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value=1.5
+    hm=bpy.data.materials.new('halo'); hm.use_nodes=True; n=hm.node_tree.nodes; lk=hm.node_tree.links; n.clear()      # soft additive glow
+    tc=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/17,)*3; gd=n.new('ShaderNodeTexGradient'); gd.gradient_type='SPHERICAL'; pw=n.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.6; ml=n.new('ShaderNodeMath'); ml.operation='MULTIPLY'; ml.inputs[1].default_value=.75
+    em=n.new('ShaderNodeEmission'); em.inputs[0].default_value=col('#8fb0ff'); tp=n.new('ShaderNodeBsdfTransparent'); ad=n.new('ShaderNodeAddShader'); ou=n.new('ShaderNodeOutputMaterial')
+    for x,y in((tc.outputs['Object'],mp.inputs[0]),(mp.outputs[0],gd.inputs[0]),(gd.outputs[1],pw.inputs[0]),(pw.outputs[0],ml.inputs[0]),(ml.outputs[0],em.inputs[1]),(em.outputs[0],ad.inputs[0]),(tp.outputs[0],ad.inputs[1]),(ad.outputs[0],ou.inputs[0])): lk.new(x,y)
+    plane(36,36,(13,143,47),hm)
+    st=mat('#dfe9ff',1,emit=3)
+    for _ in range(150): a=rn.uniform(-.55,.55); ball((.34,.34,.34),(math.sin(a)*170,math.cos(a)*170,rn.uniform(28,120)),st,seg=6)
+    fl=mat('#f4f8ff',1,emit=.9); base=ball((.04,.04,.04),(0,0,-5),fl,seg=6)
+    for i in range(260):
+        o=bpy.data.objects.new('f',base.data); bpy.context.scene.collection.objects.link(o); q=rn.uniform(.5,1.15); o.scale=(q,)*3; SNOW.append((o,(rn.uniform(0,10),rn.uniform(0,12),rn.uniform(0,8),rn.uniform(.7,1.5),rn.uniform(0,6))))
+    world('#050b24',1.0,'#1d3268'); light('SUN',(0,0,0),.9,'#86a8ff',1.5,target=(-.45,-.35,-.8)); light('SUN',(0,0,0),.35,'#9ab4ff',8,target=(.2,.9,-.45)); return H
+def sign(loc,yaw=0):
+    """small lit roadside board"""
+    r=empty(loc,rot=(0,0,yaw)); wd=mat('#7a5233',.8,kind='wood',c2='#5a3a22',scale=1.5); sb=mat('#eef4ff',.8)
+    for x in(-.95,.95): box((.13,.13,2.3),(x,0,1.15),wd,.02,r)
+    box((2.5,.12,1.0),(0,-.02,1.85),wd,.03,r); box((2.55,.26,.13),(0,0,2.4),sb,.06,r); light('POINT',(0,-1.1,2.5),28,'#ffc27a',.2,parent=r); text('pepgeekz.com',.34,(0,-.1,1.86),mat('#dff0ff',.4,emit=1.6),r,font='MontBlack',ext=.012); return r
 def heli(loc,yaw=0):
     r=empty(loc,rot=(0,0,yaw)); b=mat('#c8202a',.3); w=mat('#f2f2f2',.35); g=mat('#16222e',.05,.3); k=mat('#20242a',.5)
     ball((2.0,3.0,1.9),(0,0,0),b,r,seg=32); ball((1.85,1.8,1.5),(0,-.75,.08),g,r,seg=28); box((.36,3.4,.36),(0,2.6,.25),b,.1,r,taper=.9); box((.1,.7,1.1),(0,4.1,.7),w,.04,r); box((1.3,.45,.08),(0,3.7,.3),w,.03,r); cyl(.09,.5,(0,.1,1.1),k,r)

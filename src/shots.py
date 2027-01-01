@@ -21,23 +21,23 @@ def town_():
     P=[Char((3.95,2.5,.1),0,shirt=w('#e0a03c'),hair='#1d1512',style='curly',skin='#8a5636'),Char((-4.1,5,.1),0,shirt=w('#b8484a'),hair='#6b3a1e',style='long'),Char((-4.9,-1.5,.1),180,shirt=w('#4a6f9a'),style='cap'),Char((4.7,8,.1),180,shirt=w('#5a8a5a'),hair='#8a5a2c',style='quiff')]
     W=Char((-1.5,-.6,0),65,shirt=w('#d8833a'),hair='#3a2418',style='quiff',collar='#f2f2f2')
     def u(t,T,k):
-        for (r,b,wh),d,y in zip(cars,(-1,1,-1),(17,3,30)):
+        for (r,b,wh),d,y in zip(cars,(-1,1,-1),(17,9,30)):
             r.location.y=y+d*t*4.5; 
             for q in wh: q.rotation_euler.x=-t*12
         N=P.pop() if 0 else None
         W.root.location.x=-1.5+1.1*t; W.walk(t,1.6); W.arms['L'][0].rotation_euler.x=D(-160); W.arms['L'][1].rotation_euler.x=D(-20+25*math.sin(t*14)); W.neck.rotation_euler.z=D(-50); W.face('happy',.5)
         for p,d,y in zip(P,(-1,-1,1,1),(3.2,6,-.5,8)): p.root.location.y=y+d*t*1.3; p.walk(t+y,1.5); p.face('happy')
-        e=ss(k); c.look(lerp((.9,-8.5,6.8),(.6,-5.5,3.4),e),lerp((0,16,3.4),(0,16,2.9),e),32)
+        e=ss(k)+0; c.look(lerp((.9,-8.5,6.8),(.6,-5.5,3.4),e),lerp((0,16,3.4),(0,16,2.9),e),32)
     return u
 def desk():
-    room(True); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); c=Cam()
+    room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); c=Cam()
     def u(t,T,k):
-        gl=T>2.72; G.pose(**(TYPE(t) if not gl else TYPE(0)),head=(9-5*gl,3*math.sin(t*2),0),**sit()); G.face('happy' if not gl else 'worried',blink=blink(t,.35),look=(0,-.5))
+        gl=t>.9; G.pose(**(TYPE(t) if not gl else TYPE(0)),head=(9-5*gl,3*math.sin(t*2),0),**sit()); G.face('happy' if not gl else 'worried',blink=blink(t,.35),look=(0,-.5))
         if gl: lp.show('glitch1','#ff40ff' if int(T*FPS)%2 else '#40ffff',16)
         e=ss(k); c.look(lerp((1.25,-3.3,2.35),(.85,-2.85,2.15),e),(0,.2,1.72),40,shake=.03*gl,time=T)
     return u
 def screen():
-    g=room(True); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); c=Cam()
+    g=room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); c=Cam()
     def u(t,T,k):
         on=t>.5; G.pose(**TYPE(0),head=(6,0,0),**sit())
         if on: fl=.75+.25*math.cos((t-.5)*16); lp.show('closed','#ff1a1a',26*fl,1.0+.5*fl); g['key'].data.energy=30; g['ceil'].data.energy=45
@@ -45,14 +45,14 @@ def screen():
         e=ss(t,.3,.75); c.look(lerp((.8,1.35,2.75),(0.0,.02,1.72),e),lerp((.05,-.9,1.45),(0,-1.05,1.47),e),lerp((35,),(35,),e)[0],shake=.05*max(0,1-abs(t-.55)*6),time=T)
     return u
 def wait():
-    g=room(True); g['key'].data.energy=35; g['ceil'].data.energy=50; G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('closed','#ff1a1a',30); c=Cam(); rl=light('AREA',(0,-.9,1.5),16,'#ff2a20',.8,target=(0,.3,1.9)); rl.visible_camera=False
+    g=room(False); g['key'].data.energy=35; g['ceil'].data.energy=50; G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('closed','#ff1a1a',30); c=Cam(); rl=light('AREA',(0,-.9,1.5),16,'#ff2a20',.8,target=(0,.3,1.9)); rl.visible_camera=False
     def u(t,T,k):
         fl=.7+.3*math.cos(t*16); rl.data.energy=20*fl; o=talk('g1',T); z=ss(t,.3,.42)
         G.pose(R=(50,10,70),L=(50,10,70),head=(-4-8*z,2*math.sin(t*60)*z,0),**sit()); G.face('shock',o)
         c.look(lerp((.2,-1.75,2.0),(.1,-1.25,1.95),z),(0,.2,1.92),38,roll=4*z,shake=.05*z,time=T)
     return u
 def jump():
-    g=room(True); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('closed','#ff1a1a',26); c=Cam(); g['key'].data.energy=70
+    g=room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('closed','#ff1a1a',26); c=Cam(); g['key'].data.energy=70
     M=g['mug']; cf=mat('#3a1c0a',.08); dr=[ball((.07,.07,.07),(0,0,-9),cf,seg=10) for _ in range(16)]; rn=random.Random(2); V=[(rn.uniform(-.4,1.4),rn.uniform(-1.6,.2),rn.uniform(.8,2.6)) for _ in dr]; pud=cyl(.5,.012,(1.25,-1.5,-.5),cf,bev=0)
     def u(t,T,k):
         j=ss(t,0,.22); up=.55*math.sin(min(1,t/.5)*math.pi); s=sit(); 
@@ -92,7 +92,7 @@ def mic(p): a=p.arms['R'][1]; cyl(.05,.3,(0,-.1,-.42),mat('#15161a',.5),a,rot=(6
 def rep():
     town(); r=reporter((3.9,1.0,.1)); mic(r); c=Cam(); P=[Char((1.0,9,0),0,shirt=w('#b8484a'),style='long',hair='#3a2418'),Char((-1.5,7,0),30,shirt=w('#4a6f9a'),style='curly'),Char((2.4,13,0),-20,shirt=w('#e0a03c'),style='cap')]; pc=car((-1.9,13,0),20,'#3f7fb8')
     def u(t,T,k):
-        o=max(talk('r1',T),talk('r2',T)); r.pose(R=(62,-4,92,24),L=(40+18*math.sin(t*9),24,60),head=(-3+5*math.sin(t*8),4*math.sin(t*5),0),lean=6); r.face('angry' if t<.0 else 'shock',o)
+        o=talk('r1',T); r.pose(R=(62,-4,92,24),L=(40+18*math.sin(t*9),24,60),head=(-3+5*math.sin(t*8),4*math.sin(t*5),0),lean=6); r.face('angry' if t<.0 else 'shock',o)
         for i,p in enumerate(P): p.root.location.y=(9,7,13)[i]-t*3.2; a=12*math.sin(t*40+i); p.walk(t+i*.2,2.8,45); p.arms['R'][0].rotation_euler.x=D(-165+a); p.arms['L'][0].rotation_euler.x=D(-165-a); p.face('shock',1)
         z=ss(t,0,.18); c.look(lerp((3.1,-3.4,2.2),(3.35,-1.9,2.15),z),(3.8,1.0,1.95),36,roll=-3+2*k,shake=.03,time=T)
     return u
@@ -109,23 +109,23 @@ def gotta():
         o=talk('g2',T); a=8*math.sin(t*22); z=ss(t,.25,.6); G.pose(R=(150+a*.4-60*z,20-8*z,105-40*z,30*(1-z)),L=(150-a*.4-60*z,20-8*z,105-40*z,30*(1-z)),head=(-5,7*math.sin(t*9),0),twist=5*math.sin(t*5)); G.face('shock',o)
         e=ss(k); c.look(lerp((.45,-2.9,2.1),(.25,-2.1,2.15),e),(.08,.3,1.88),37,shake=.02,time=T)
     return u
-def held(F,w=.95): return Laptop((0,-.72,.42),180,parent=F.hips,w=w,angle=112)
+def held(F,w=.95): return Laptop((0,-.72,.42),180,parent=F.hips,w=w,angle=101)
 HOLD=dict(R=(36,-4,62,6),L=(36,-4,62,6))
 def door():
-    g=room(False); F=friend((-1.5,3.6,0),0); lp=held(F); lp.show('pep','#2f8cff',12); G=gary((1.0,.5,0),155); c=Cam(); bl=light('AREA',(-1.5,4.2,2.4),110,'#5a86ff',1.2,target=(-1.4,1.5,1)); bl.visible_camera=False
+    g=room(False); F=friend((-1.5,3.6,0),0); lp=held(F); lp.show('site_000','#2f8cff',12); G=gary((1.0,.5,0),155); c=Cam(); bl=light('AREA',(-1.5,4.2,2.4),110,'#5a86ff',1.2,target=(-1.4,1.5,1)); bl.visible_camera=False
     def u(t,T,k):
         g['door'].rotation_euler.z=D(112*(1-(1-min(1,max(0,t-.12)/.13))**2)-6*math.exp(-max(0,t-.25)*8)*abs(math.sin(t*30))*(t>.25)); m=ss(t,.18,1.25); F.root.location=(-1.5+.75*m,4.0-2.9*m,0); F.root.rotation_euler.z=D(14*m); F.walk(t,2.9,40); s=t*18.2; F.pose(**HOLD,lean=8,legR=(-38*math.sin(s),max(0,math.cos(s))*50),legL=(38*math.sin(s),max(0,-math.cos(s))*50),hipz=.82+.05*abs(math.cos(s))); F.face('excited',max(.5,talk('f1',T)))
         G.pose(R=(20+30*ss(t,.15,.3),14,40),L=(20+30*ss(t,.15,.3),14,40),head=(0,-12+10*math.sin(min(t,.3)*9),0)); G.face('shock',.6); c.look(lerp((.35,-3.0,2.3),(.2,-2.5,2.15),k),(-.35,2.0,1.6),30,shake=.09*max(0,1-abs(t-.27)*6),time=T)
     return u
 def found():
-    room(False); F=friend((-.5,.7,0),8); lp=held(F); lp.show('pep','#2f8cff',16); c=Cam()
+    room(False); F=friend((-.5,.7,0),8); lp=held(F); lp.show('site_000','#2f8cff',16); c=Cam()
     def u(t,T,k):
         o=talk('f1',T); F.pose(**HOLD,head=(-3+4*math.sin(t*13),5*math.sin(t*6),0),hipz=.82+.03*abs(math.sin(t*9)),lean=3); F.face('excited',o,blink=blink(t,.2)); c.look(lerp((-.1,-2.35,2.2),(-.2,-1.75,2.15),ss(k)),(-.48,.7,1.82),38)
     return u
 def reveal():
     g=room(False); F=friend((-.45,.7,0),4); lp=held(F,1.1); c=Cam(); bl=light('AREA',(-.3,-1.3,1.6),0,'#1f7dff',1.5); bl.rotation_euler=(D(90),0,0); bl.visible_camera=False; b2=light('POINT',(0,-2.6,2.9),0,'#2f8cff',.5)
     def u(t,T,k):
-        m=ss(t,.05,.42); lp.root.rotation_euler.z=D(180-180*m); lp.root.location=(0,-.72-.16*math.sin(m*math.pi)-.05*m,.42-.3*m); F.pose(R=(36-6*m,-4,62-14*m,6),L=(36-6*m,-4,62-14*m,6),head=(4*m,0,3*math.sin(t*6))); b=ss(t,.42,.5); pu=b*(1+1.2*math.exp(-max(0,t-.5)*4)); lp.show('pep','#2f8cff',14+30*pu,.95+.3*pu)
+        m=ss(t,.05,.42); lp.root.rotation_euler.z=D(180-180*m); lp.root.location=(0,-.72-.16*math.sin(m*math.pi)-.2*m,.42-.3*m); F.pose(R=(36+6*m,-4,62-20*m,6),L=(36+6*m,-4,62-20*m,6),head=(4*m,0,3*math.sin(t*6))); b=ss(t,.42,.5); pu=b*(1+1.2*math.exp(-max(0,t-.5)*4)); lp.show('site_000','#2f8cff',14+30*pu,SCR*(.8+.3*pu))
         bl.data.energy=45*pu; b2.data.energy=90*pu
         for q in('key','ceil'): g[q].data.energy=(38,62)[q=='ceil']*(1-.75*b)
         F.face('excited',.6 if t>.4 else .2); e=ss(t,.4,1.5); c.look(lerp((-.1,-2.7,1.95),(-.35,-1.75,1.72),e),lerp((-.45,.5,1.6),(-.42,.2,1.55),e),36,shake=.12*max(0,1-abs(t-.52)*3.5),time=T)
@@ -134,7 +134,7 @@ def blue(g):
     for q in('key','ceil'): g[q].data.energy*=.3
     for p,e in(((0,-2.2,1.5),75),((-2.4,-1.5,2.6),35)): x=light('AREA',p,e,'#1f7dff',1.5,target=(0,.6,1.7)); x.visible_camera=False
 def pep():
-    g=room(False); blue(g); F=friend((-.45,.7,0),4); G=gary((.62,.95,0),-12); c=Cam(); lp=held(F); lp.root.rotation_euler.z=0; lp.root.location.z=.24; lp.show('pep','#2f8cff',20,1.1)
+    g=room(False); blue(g); F=friend((-.45,.7,0),4); G=gary((.62,.95,0),-12); c=Cam(); lp=held(F); lp.root.rotation_euler.z=0; lp.root.location=(0,-.9,.22); lp.show('site_000','#2f8cff',20,SCR)
     def u(t,T,k):
         o=talk('f2',T); F.pose(**HOLD,head=(-8*o,0,4*math.sin(t*8)),hipz=.82+.06*abs(math.sin(t*10))); F.face('excited',o); G.pose(R=(8,8,10),L=(8,8,10),head=(8,-14,0)); G.face('worried',0,blink=blink(t,.5)); c.look(lerp((.1,-2.75,2.0),(0,-2.35,2.0),ss(k)),(-.02,.7,1.72),34)
     return u
@@ -143,38 +143,35 @@ def what():
     def u(t,T,k):
         o=talk('g4',T); G.pose(R=(10,8,16),L=(50,4,128,26),head=(3,0,12*ss(t,.1,.4))); G.face('smug' if t>.35 else 'worried',o*.8,blink=blink(t,.12)); c.look(lerp((.45,-1.5,2.0),(.48,-1.25,2.0),k),(.5,.8,1.88),40)
     return u
-def dive():
-    g=room(False); blue(g); F=friend((-.45,.7,0),4); lp=held(F,1.1); lp.root.rotation_euler.z=0; lp.root.location=(0,-.77,.12); c=Cam()
+def site():
+    """Laptop on the desk with the real homepage on its screen; friend and Gary lean in behind it."""
+    g=room(False); blue(g); F=friend((-.38,-.02,0),-4); G=gary((.48,.12,0),8); lp=Laptop((0,-.82,1.145),0,w=1.2,angle=100); c=Cam(); pl=light('AREA',(-.2,-2.9,2.9),26,'#ffd9b0',1.2,target=(0,0,2)); pl.visible_camera=False
     def u(t,T,k):
-        lp.show('pep','#2f8cff',25,1.1+2.5*k**3); F.pose(R=(30,-4,48,6),L=(30,-4,48,6)); F.face('excited',.4); bpy.context.view_layer.update(); p=lp.scr.matrix_world.translation; n=(lp.scr.matrix_world.to_3x3()@Vector((0,0,1))).normalized(); e=k*k*(3-2*k); c.look(Vector(p)+n*(2.0*(1-e)+.12)+Vector((.25*(1-e),0,.1*(1-e))),p,36,roll=20*e)
+        y=ss(t,1.5,2.5)*.45+ss(t,3.0,4.0)*.55; lp.show('site_%03d'%round(y*100),'#4f95ff',14,SCR); o=talk('f5',T)
+        F.pose(R=(10,8,14),L=(10,8,14),head=(7+3*math.sin(t*5)*(o>.1),12*math.sin(t*1.7),3*math.sin(t*3)),hipz=1.0); F.face('excited',o,blink=blink(t,2.1),look=(.3*math.sin(t*1.7),-.5))
+        G.pose(R=(12,6,16),L=(12,6,16),head=(13,10-6*ss(t,2,3),4*math.sin(t*1.4)),hipz=1.0); G.face('neutral' if t<1.6 else 'happy',0,blink=max(blink(t,1.1),blink(t,3.4)),look=(-.4,-1))
+        c.look(lerp((.03,-3.2,2.45),(.0,-3.0,2.38),ss(k)),(.0,-.5,1.78),35)
     return u
+SCR=.95
 def good():
-    room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('pep','#3f95ff',22); F=friend((-1.0,.75,0),48); c=Cam()
+    room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('site_000','#3f95ff',22); F=friend((-1.0,.75,0),48); c=Cam()
     def u(t,T,k):
         o=talk('f4',T); G.pose(R=(30,6,30),L=(30,6,30),head=(0,-10*ss(t,.4,.7),0),lean=-7,**sit()); G.face('happy',blink=blink(t,.7)); F.pose(R=(10,6,10),L=(55,6,75),head=(2,4,6*math.sin(t*5))); F.face('worried',o); e=ss(t,0,.45); c.look(lerp((.3,-1.3,2.0),(.45,-3.0,2.25),e),(-.38,.4,1.75),33)
     return u
 def man():
-    room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('pep','#3f95ff',24); F=friend((-1.05,1.0,0),40); F.face('happy'); c=Cam()
+    room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('site_000','#3f95ff',24); F=friend((-1.05,1.0,0),40); F.face('happy'); c=Cam()
     def u(t,T,k):
-        t=min(t,1.62); T=min(T,T0['man']+1.62); o=talk('g5',T); up=ss(t,0,.2)*(1-ss(t,.75,.95)); G.pose(R=(38+75*up,6+12*up,48-10*up),L=(38,2,50,8),head=(-2+5*ss(t,.9,1.1),4*math.sin(t*6),5*math.sin(t*4)),lean=-3,**sit()); G.face('smug' if t>1.0 else 'angry' if t<.4 else 'excited',o,look=(0,-.6*ss(t,.9,1.1))); F.pose(R=(8,6,8),L=(8,6,8),head=(0,0,8)); F.face('happy',.35 if t>1.1 else 0); c.look(lerp((.5,-2.5,2.2),(.3,-1.85,2.1),ss(k)),(-.08,.35,1.85),37)
+        t=min(t,1.85); T=min(T,T0['man']+1.85); o=talk('g5',T); up=ss(t,0,.2)*(1-ss(t,.8,1.0)); G.pose(R=(38+75*up,6+12*up,48-10*up),L=(38,2,50,8),head=(-2+5*ss(t,.9,1.1),4*math.sin(t*6),5*math.sin(t*4)),lean=-3,**sit()); G.face('smug' if t>1.0 else 'angry' if t<.4 else 'excited',o,look=(0,-.6*ss(t,.9,1.1))); F.pose(R=(8,6,8),L=(8,6,8),head=(0,0,8)); F.face('happy',.35 if t>1.1 else 0); c.look(lerp((.5,-2.5,2.2),(.3,-1.85,2.1),ss(k)),(-.08,.35,1.85),37)
     return u
-def logo():
-    world('#01040c',.6); c=Cam(); me=mat('#e8f0ff',.22,.6,emit=.3); bl=mat('#2f8dff',.15,.5,emit=.75)
-    a=text('PEPGEEKZ',.62,(0,0,.35),me,font='MontBlack',ext=.05,bev=.007); a.data.materials[0]=me; b=text('.COM',.62,(0,0,-.32),bl,font='MontBlack',ext=.05,bev=.007)
-    a.data.size=.72; b.data.size=.86; a.data.space_character=b.data.space_character=1.04; a.location.z=.42
-    box((14,14,.05),(0,3,-1.15),mat('#04070f',.12,.2),0); ln=mat('#2b9bff',.3,emit=9); bars=[box((3.1,.02,.014),(0,-.05,z),ln,0) for z in(.98,-.98)]
-    for i in range(18): box((.012,.012,9),(-4.5+i*.53,5.5,1),mat('#0f4fb0',.3,emit=1.2+(i%3)),0)
-    L=[light('AREA',(-3,-3,3),150,'#8fc4ff',1.2,target=(0,0,0)),light('AREA',(3,-2.5,1),90,'#1f6dff',1.5,target=(0,0,0)),light('AREA',(0,-5,2.5),260,'#dfeaff',3,target=(0,0,0))]; sw=light('AREA',(-4,-2,1.2),260,'#ffffff',.5)
-    for x in L+[sw]: x.visible_camera=False
+def loop():
+    """Quiet ending: passes the lit roadside sign and settles on the exact first frame of the video."""
+    u0=town_(); sg=sign((-.05,-4.55,1.1),0) if 0 else sign((3.95,-2.6,.08),-6); c=bpy.context.scene.camera
+    cam=Cam()
     def u(t,T,k):
-        e=1-(1-min(1,t/.35))**3; a.rotation_euler=(D(90),0,D(-70*(1-e))); a.location.y=-2.6*(1-e); q=1-(1-min(1,max(0,t-.2)/.3))**3; b.location.z=-.42-1.4*(1-q); b.scale=(max(.01,q),)*3
-        for o in bars: o.scale.x=max(.01,ss(t,.3,.7))
-        sx=-4+8*ss(t,.35,1.2); sw.location=(sx,-2,1.2); sw.rotation_euler=(Vector((sx*.25,0,0))-sw.location).to_track_quat('-Z','Y').to_euler(); c.look((0,-5.9+.35*k,.25),(0,0,.02),34,shake=.1*max(0,1-t*4),time=T)
+        q=min(1,t/(T1['loop']-T0['loop']-1/FPS)); u0(-(1-q)*1.2 if 0 else 0,0,0); e=ss(q,.35,1)
+        cam.look(lerp((2.9,-7.4,2.0),(.9,-8.5,6.8),e),lerp((3.6,-2.6,2.25),(0,16,3.4),e),32)
     return u
-BUILD=dict(town=town_,desk=desk,screen=screen,wait=wait,jump=jump,paper=paper,scream=scream,car=car_,reporter=rep,heli=heli_,gotta=gotta,door=door,found=found,reveal=reveal,pep=pep,what=what,dive=dive,good=good,man=man,logo=logo)
-try:
-    from brand import brand; BUILD['brand']=brand
-except ImportError: pass
+BUILD=dict(town=town_,desk=desk,screen=screen,wait=wait,jump=jump,paper=paper,scream=scream,car=car_,reporter=rep,heli=heli_,gotta=gotta,door=door,found=found,reveal=reveal,pep=pep,what=what,site=site,good=good,man=man,loop=loop)
 if __name__=='__main__':
     out,W,H,spp,mode=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; os.makedirs(out,exist_ok=True)
     for a in sys.argv[6:]:
@@ -182,9 +179,9 @@ if __name__=='__main__':
         if mode=='even': todo=[f for f in todo if f%2==0]
         if mode!='still': todo=[f for f in todo if not os.path.exists(f'{out}/{f:04d}.png')]
         if not todo: continue
-        t=time.time(); reset(); u=BUILD[n](); setup(W,H,spp,.35 if n not in('town','paper','scream','car','reporter','heli','logo') else 0); s=bpy.context.scene
-        if n in('brand','logo'): s.view_settings.look='None'; s.view_settings.view_transform='Standard'; s.view_settings.exposure=0
+        t=time.time(); reset(); SNOW.clear(); u=BUILD[n](); setup(W,H,spp,.35 if n not in('town','paper','scream','car','reporter','heli','loop') else 0); s=bpy.context.scene
+        if SNOW: s.view_settings.exposure=.85
         for f in todo:
-            T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); s.render.filepath=f'{out}/{n}_{fr and (f-f0)}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)
+            T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); SNOW and snowfall(T if n!='loop' else T-T1['loop'],s.camera); s.render.filepath=f'{out}/{n}_{fr and (f-f0)}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)
             if mode!='still': os.replace(f'{out}/tmp_{f:04d}.png',f'{out}/{f:04d}.png')
         print('DONE',n,len(todo),round(time.time()-t,1),flush=True)
