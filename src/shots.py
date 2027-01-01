@@ -42,7 +42,9 @@ def screen():
         on=t>.5; G.pose(**TYPE(0),head=(6,0,0),**sit())
         if on: fl=.75+.25*math.cos((t-.5)*16); lp.show('closed','#ff1a1a',26*fl,1.0+.5*fl); g['key'].data.energy=30; g['ceil'].data.energy=45
         else: lp.show('glitch%d'%(1+int(t*12)%3),['#ff40ff','#40ffff','#ffffff'][int(t*12)%3],14)
-        e=ss(t,.3,.75); c.look(lerp((.8,1.35,2.75),(0.0,.02,1.72),e),lerp((.05,-.9,1.45),(0,-1.05,1.47),e),lerp((35,),(35,),e)[0],shake=.05*max(0,1-abs(t-.55)*6),time=T)
+        e=ss(t,.3,.75); h=math.sin(e*math.pi); p=lerp((.95,1.0,2.75),(0.0,.02,1.72),e); p=(p[0]+.55*h,p[1]-.25*h,p[2])      # swing round his head, not through it
+        for o in [G.root,*G.root.children_recursive]: o.hide_render=e>.62
+        c.look(p,lerp((.05,-.9,1.45),(0,-1.05,1.47),e),35,shake=.05*max(0,1-abs(t-.55)*6),time=T)
     return u
 def wait():
     g=room(False); g['key'].data.energy=35; g['ceil'].data.energy=50; G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('closed','#ff1a1a',30); c=Cam(); rl=light('AREA',(0,-.9,1.5),16,'#ff2a20',.8,target=(0,.3,1.9)); rl.visible_camera=False

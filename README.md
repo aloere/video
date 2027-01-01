@@ -1,9 +1,13 @@
-# PepGeekz 30-second brand video
-Blender (bpy) + synthesised audio, 1080x1920, 24 fps.
+# PepGeekz "never ask the website questions" (30 s, 1080x1920, 24 fps)
 
-- `src/timeline.py` shot times, voice line times, caption words
-- `src/lib.py` characters, props, sets; `src/shots.py` shots; `src/brand.py` brand scene
-- `src/voices.py` Kokoro voices; `src/audio.py` SFX, music, mix; `src/captions.py` captions
-- `src/screens.js`, `src/panels.js` laptop screens and brand panels (real site capture goes in `assets/site/home.png`)
+- `src/timeline.py`: shot times, voice line times, caption text, shared event times
+- `src/shots.py`, `src/lib.py`: scenes and building blocks (Blender as a Python module)
+- `src/audio.py`: sound effects, drone and voice mix; `src/captions.py`: one-word captions
+- `src/screens.js`, `src/sitescreens.py HOMEPAGE_IMAGE`: laptop screens
+- `src/voices.py`, `tools/`: voice recording scripts; finished lines are in `assets/vo/`
 
-Order: `screens.js`, `panels.js`, `voices.py DIR`, `audio.py mix.wav`, `captions.py caps`, `shots.py frames 576 1024 8 anim <shots>`, `assemble.sh DIR out.mp4 24`.
+Render and assemble into a work folder `W`:
+
+    python src/shots.py W/frames 720 1280 6 anim town bob linda dave2 ask closed email wake read sale one out
+    python src/audio.py W/mix.wav && python src/captions.py W/caps
+    bash src/assemble.sh W out.mp4 24
