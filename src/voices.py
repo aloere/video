@@ -16,7 +16,9 @@ g4=('gary',.95,"Pep... what?"),
 f5=('friend',1.12,"They show the batch numbers, everything's tested three times, and it's actually affordable!"),
 f4=('friend',1.05,"So, are we good?"),
 g5=('gary',1.1,"Man, let me look at the website first!"),
-n3=('nar',1.35,"Now everyone uses Pep Geeks. Because..."),
+n3=('nar',1.25,"Now, everyone uses Pep Geeks."),
+n7=('nar',1.25,"Even Dave."),
+n8=('nar',1.05,"Because..."),
 x1=('scream',.8,"Aaaaaah!"),x2=('gary',1.0,"Ha ha ha ha ha!"))
 for id,(v,sp,t) in L.items():
     if len(sys.argv)>2 and id not in sys.argv[2:]: continue
