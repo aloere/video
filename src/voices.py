@@ -9,7 +9,7 @@ friend=(8,1.3,"Dude! Dude! You are not going to believe this! I just saw it with
 rep=(7,1.25,"We interrupt this program! This is a live report from the scene, and folks, it is absolute chaos out here!"),
 dave=(7,1.3,"Uh, hey guys? I've got kind of a weird question. Is anybody else, you know, a little bit worried?"))
 L=dict(s1=('nar',"In this town, everyone uses the same website. Nobody asks what happens if it closes.",4.62),j1=('nar',"Bob stopped reading. Linda stopped walking. And Dave just stopped.",3.02),n3=('nar',"Now everyone uses Pep Geeks.",1.55),
-g1=('gary',"Wait, what?! What?!",1.15),g2=('gary',"There's gotta be another website!",1.5),g4=('gary',"Pep... what?",.85),g5=('gary',"Man, let me look at the website first!",1.85),
+g1=('gary',"Wait, what?! What?!",1.15),q1=('gary',"It was one email!",1.15),q2=('gary',"Why doesn't everyone use this?",1.6),g2=('gary',"There's gotta be another website!",1.5),g4=('gary',"Pep... what?",.85),g5=('gary',"Man, let me look at the website first!",1.85),
 r1=('rep',"Breaking news! Amino Club has shut down!",2.85),f1=('friend',"Gary! Gary! I think I found something!",1.8),f2=('friend',"Pep Geeks!",.85),f5=('friend',"They show the batch numbers, everything's tested three times, and it's actually affordable!",4.5),d1=('dave',"Wait, so what if this one closes?",1.6))
 def asr(a,sr): q=A.create_stream(); q.accept_waveform(16000,np.pad(librosa.resample(a,orig_sr=sr,target_sr=16000),(3200,8000))); A.decode_stream(q); return q.result.text.strip()
 n=lambda x:re.sub(r'[^a-z ]','',x.lower().replace('...',' ').replace('got to be','gotta be').replace('pepgeeks','pep geeks')).split()

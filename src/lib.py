@@ -43,8 +43,8 @@ def mat(c,rough=.6,metal=0,kind=None,c2=None,scale=10,bump=.3,emit=0,spec=.5,sss
             l.new(fac,r.inputs[0]); return r.outputs[0]
         h=None; cc=None; c2=c2 or c
         if kind=='knit':
-            a=wave('X',scale,1.2); d=wave('Z',scale*1.6,2.5,ds=3); h=math_('MULTIPLY',a.outputs[1],d.outputs[1])
-            cc=ramp(h,[(0,[x*.55 for x in col(c)[:3]]),(.6,c)])
+            a=wave('X',scale,1.2); d=wave('Z',scale*1.6,2.5,ds=3); h=math_('MULTIPLY',a.outputs[1],d.outputs[1]); bump*=.5
+            cc=ramp(h,[(0,[x*.74 for x in col(c)[:3]]),(.6,c)])
         elif kind=='wood':
             a=wave('X',scale,6,ds=1.5); k=noise(scale*2); h=math_('MULTIPLY',a.outputs[1],k.outputs[0])
             cc=ramp(h,[(0,c2),(.6,c)])
@@ -409,8 +409,8 @@ def town():
     st=mat('#dfe9ff',1,emit=3)
     for _ in range(150): a=rn.uniform(-.55,.55); ball((.34,.34,.34),(math.sin(a)*170,math.cos(a)*170,rn.uniform(28,120)),st,seg=6)
     fl=mat('#f4f8ff',1,emit=.9); base=ball((.04,.04,.04),(0,0,-5),fl,seg=6)
-    for i in range(260):
-        o=bpy.data.objects.new('f',base.data); bpy.context.scene.collection.objects.link(o); q=rn.uniform(.5,1.15); o.scale=(q,)*3; SNOW.append((o,(rn.uniform(0,10),rn.uniform(0,12),rn.uniform(0,8),rn.uniform(.7,1.5),rn.uniform(0,6))))
+    for i in range(150):
+        o=bpy.data.objects.new('f',base.data); bpy.context.scene.collection.objects.link(o); q=rn.uniform(.85,1.35); o.scale=(q,)*3; SNOW.append((o,(rn.uniform(0,10),rn.uniform(0,12),rn.uniform(0,8),rn.uniform(.7,1.5),rn.uniform(0,6))))
     world('#050b24',1.0,'#1d3268'); light('SUN',(0,0,0),.9,'#86a8ff',1.5,target=(-.45,-.35,-.8)); light('SUN',(0,0,0),.35,'#9ab4ff',8,target=(.2,.9,-.45)); return H
 def sign(loc,yaw=0):
     """small lit roadside board"""

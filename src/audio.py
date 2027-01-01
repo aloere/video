@@ -36,35 +36,34 @@ def voice(n,rate=1): a,sr=sf.read(V+n+'.wav'); a=librosa.resample(a,orig_sr=int(
 def comp(x,drive=2.2): x=x/np.abs(x).max(); return np.tanh(x*drive)/np.tanh(drive)
 Z=T0
 wd=f(noise(DUR),150,700)*(.6+.4*np.sin(2*np.pi*.23*tt(DUR))); put(sfx,wd,0,.05)                       # winter wind, continuous so the loop has no seam
-for i in range(11): put(sfx,key(),Z['desk']+.02+i*.082+rng.uniform(-.02,.02),.8,-.1)
-t=Z['desk']+.9
-for i in range(11): d=rng.uniform(.03,.07); q=rng.uniform(200,3000); put(sfx,fade(np.sign(np.sin(2*np.pi*q*tt(d)))*.16+noise(d)*.12,.001,.004),t,1,rng.uniform(-.6,.6)); t+=d+.005
-c=Z['screen']+.5
-for q,d0 in((622,0),(466,.16),(311,.34)): put(sfx,(np.sin(2*np.pi*q*tt(.5))+.4*np.sin(4*np.pi*q*tt(.5)))*np.exp(-tt(.5)*6)*.35,c+d0)   # original error chime
-put(sfx,boom(1.1,90,35),c,.8); put(sfx,whoosh(.35),Z['wait']-.1,.5)
-j=Z['jump']; put(sfx,whoosh(.3),j,.7); put(sfx,crash(),j+.7,1.1,.25); put(sfx,scratch(),j+.78,.8)
-put(sfx,f(noise(.35),1500,8000)*np.hanning(int(.35*SR))*.5,Z['paper']+.12,.9); put(sfx,voice('x1'),Z['scream'],.5); put(sfx,voice('x1',.72),Z['paper']+.25,.25,-.4); put(sfx,voice('x1',1.25),Z['heli']+.1,.16,.5); put(sfx,voice('x1',.8),Z['heli']+.9,.14,-.5)
-put(sfx,skid(.62),Z['car'],.9); put(sfx,horn(.5),Z['car']+.3,.7); put(sfx,fade(siren(4.6),.3,.6),Z['scream'],.18,.3)
-for i in range(4): put(sfx,fade(np.sin(2*np.pi*(988 if i%2 else 1319)*tt(.085)),.003,.02)*.4,Z['reporter']-.08+i*.09,.5)
-h=f(noise(1.9),60,900)*(np.maximum(0,np.sin(2*np.pi*13*tt(1.9)))**3); put(sfx,fade(h,.25,.3),Z['heli']-.15,.5)
-d=Z['door']; put(sfx,boom(.5,190,55)+np.pad(f(noise(.2),400,3000)*np.exp(-tt(.2)*30),(0,int(.3*SR))),d+.16,1.1)
-for i in range(6): put(sfx,(sweep(140,70,.09)+f(noise(.09),200,1800)*.5)*np.exp(-tt(.09)*35),d+.32+i*.165,.5,-.3+.08*i)
-r=Z['reveal']; put(sfx,whoosh(.45),r+.02,1); put(sfx,verb(boom(2.2),1.8,.35),r+.46,1.25)
-z=sweep(300,5200,.7)*.12+f(noise(.7),2500)*(rng.random(int(.7*SR))>.985)*1.2; put(sfx,z*np.exp(-tt(.7)*3),r+.5,.8)
-put(sfx,np.sin(2*np.pi*180*tt(.2)*(1+tt(.2)*4))*np.hanning(int(.2*SR)),Z['what']+.6,.25)
-s_=Z['site']; put(sfx,whoosh(.35),s_-.1,.5)
-put(sfx,whoosh(.4),Z['crew']-.15,.35)
-put(sfx,fade(sum(np.sin(2*np.pi*q*tt(1.5)) for q in(55,110.4,164.8))*.12,.5,.3),Z['crew']+.05,.8)          # laptop hum
-put(sfx,f(noise(.3),150,1500)*np.exp(-tt(.3)*22)+.6*boom(.3,120,60),Z['dave']+.9,.5)   # snow lands on Dave
-put(sfx,boom(.5,110,45),Z['loop']+.08,.8)   # everyone looks up
-put(sfx,whoosh(.45),Z['loop']+.28,.6)   # whip past the moon
+def clunk(): return boom(.5,150,45)*.8+np.pad(f(noise(.05),800,6000)*np.exp(-tt(.05)*90),(0,int(.45*SR)))*.6     # breaker switch
+def buzz(d): return fade(f(np.sign(np.sin(2*np.pi*120*tt(d)))*.2+noise(d)*.1,300,5000),.002,.01)
+def pop(): return sweep(260,900,.09)*np.exp(-tt(.09)*18)*.7
+B=AT['bob']
+for d,l in((0,.07),(.13,.07)): put(sfx,buzz(l),B+d,.7,.3)
+put(sfx,clunk(),B+.24,1.2)
+L=AT['linda']; put(sfx,pop(),L,1.2,.2); put(sfx,f(noise(.35),400,3500)*np.exp(-tt(.35)*12)*.6,L,.8,.2); put(sfx,np.sin(2*np.pi*1900*tt(.25))*np.exp(-tt(.25)*22)*.3,L+.3,.5)
+Dv=AT['dave']; put(sfx,buzz(.08),Dv-.16,.7); put(sfx,buzz(.09),Dv-.03,.7); put(sfx,boom(1.2,85,32),Dv,1.0); put(sfx,f(noise(.25),150,1200)*np.exp(-tt(.25)*20),Dv+.12,.8)      # the cap lands in the snow
+for i in range(17): put(sfx,key(),Z['ask']+.02+i*.08+rng.uniform(-.02,.02),.8,-.1)
+c=Z['closed']+.5
+for i in range(8): put(sfx,buzz(.05),Z['closed']+i*.062,.5,rng.uniform(-.5,.5))
+for q,d0 in((622,0),(466,.16),(311,.34)): put(sfx,(np.sin(2*np.pi*q*tt(.5))+.4*np.sin(4*np.pi*q*tt(.5)))*np.exp(-tt(.5)*6)*.35,c+d0)
+put(sfx,boom(1.1,90,35),c,.8); put(sfx,whoosh(.3),Z['email']-.1,.5)
+w0=Z['wake']; put(sfx,fade(sweep(210,330,.9,1)*.05*(1+np.sign(np.sin(2*np.pi*19*tt(.9))))+f(noise(.9),900,2600)*.05,.05,.1),w0+.35,1.4)          # hinge creak
+P_=AT['laptop']; put(sfx,whoosh(.4),P_-.34,.8); put(sfx,boom(1.8,120,38),P_,1.1); put(sfx,(np.sin(2*np.pi*523*tt(.7))+np.sin(2*np.pi*784*tt(.7)))*np.exp(-tt(.7)*6)*.16,P_+.1,.8)
+C=AT['crowd']
+for i,d in enumerate((0,.14,.3,.42)): put(sfx,pop()*(.9-.1*i),C+d,.8,(-.5,.5,-.25,.25)[i])
+K=AT['dark']
+for i in range(9): put(sfx,clunk()*(.3+.09*i),K+1.0*(i/8)**1.25,.9,(-1)**i*.35)
+put(sfx,fade(sweep(220,40,.9)*.35,.01,.2),K+.9,.8)                                                                    # power winding down
+R_=AT['back']; put(sfx,buzz(.05),R_,.7); put(sfx,clunk(),R_+.12,.7)
 # --- score: supplied ominous drone (trimmed before the watermark jingle)
 bg,_=sf.read(os.path.dirname(os.path.abspath(__file__))+'/../assets/bg_drone.wav'); bg=bg[:N]; bg=bg*np.linspace(.75,1,N)[:,None]; mus[:len(bg)]+=bg
 # --- voices
 for n,t in VO.items():
     x=f(voice(n),70); q=np.sqrt(fftconvolve(x**2,np.hanning(3600)/np.hanning(3600).sum(),'same').clip(1e-9)); x=x*(np.maximum(q,.03)/.1)**-.25   # gentle levelling only
     x/=np.sqrt((x[np.abs(x)>.02]**2).mean()); x*=.16
-    put(vo,x,t,1,{'f':-.08}.get(n[0],0))
+    put(vo,x,t,1,0)
 e=np.sqrt(fftconvolve((vo.sum(1))**2,np.ones(4800)/4800,'same').clip(0)); duck=1-.55*np.clip(e/.12,0,1)
 def rmsn(x,l): return x*l/np.sqrt((x**2).mean())
 mix=vo+rmsn(mus,.075)*duck[:,None]+sfx*.30*(1-.45*np.clip(e/.12,0,1))[:,None]

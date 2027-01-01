@@ -29,4 +29,5 @@ pg=ImageEnhance.Contrast(ImageEnhance.Color(pg).enhance(1.25)).enhance(1.1)
 F=lambda n,s:ImageFont.truetype(A+f'fonts/{n}.ttf',s); im=Image.new('RGB',(W,H),'#dfe3ea'); im.paste(pg,(0,B)); d=ImageDraw.Draw(im)
 for j,c in enumerate(('#f25f57','#fbbd2e','#28c840')): d.ellipse((24+j*30,27,44+j*30,47),fill=c)
 d.rounded_rectangle((330,9,1046,65),28,fill='white'); d.text((688,37),'pepgeekz.com',font=F('MontBlack',40),fill='#1238c8',anchor='mm')
+z=np.asarray(im).astype(float); a0,a1=648,728; q=np.linspace(0,1,a1-a0)[:,None,None]; top=gaussian_filter1d(z[a0-3:a0].mean(0),30,axis=0); bot=gaussian_filter1d(z[a1:a1+4].mean(0),30,axis=0); z[a0:a1,:610]=(top*(1-q)+bot*q)[:,:610]; im=Image.fromarray(z.clip(0,255).astype('uint8'))   # sale end date removed: it may be extended
 for i in range(101): im.save(A+f'screens/site_{i:03d}.png')

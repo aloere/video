@@ -197,7 +197,107 @@ def loop():
         else: e=1-(1-(q-m)/(1-m))**3; p,a=lerp((.4,-5,5),(.9,-8.5,6.8),e),lerp((2,10,18),(0,16,3.4),e)
         cam.look(p,a,lerp((31,),(32,),q)[0])
     return u
-BUILD=dict(town=town_,desk=desk,screen=screen,wait=wait,jump=jump,paper=paper,scream=scream,car=car_,reporter=rep,heli=heli_,gotta=gotta,door=door,found=found,reveal=reveal,pep=pep,what=what,site=site,good=good,man=man,crew=crew,stare=stare,dave=dave,loop=loop)
+# ---------- "never ask the website questions" ----------
+def hid(o,v):
+    for x in [o,*o.children_recursive]: x.hide_render=v
+def switches(keep=lambda o:False):
+    """every lit window, street lamp and lamp light in the town: [(position, set(on))]"""
+    bpy.context.view_layer.update(); W=mat('#ffc070',.3,emit=3); B=mat('#ffd9a0',.3,emit=8); wo=mat('#141d33',.12,.2); bo=mat('#3a4156',.4); L=[]
+    for o in list(bpy.data.objects):
+        if o.type=='MESH' and o.data.materials and o.data.materials[0] in(W,B): on,off=o.data.materials[0],(wo if o.data.materials[0]==W else bo); L.append((o.matrix_world.translation.copy(),lambda v,o=o,on=on,off=off:o.data.materials.__setitem__(0,on if v else off)))
+        elif o.type=='LIGHT' and o.data.type=='POINT': L.append((o.matrix_world.translation.copy(),lambda v,o=o,e=o.data.energy:setattr(o.data,'energy',e if v else 0)))
+    return L
+def bobc(loc,yaw=0): return Char(loc,yaw,shirt=w('#c9a04a'),hair='#9a9a9a',style='quiff',glasses=True,skin='#eab68c',beard=True)
+def lindac(loc,yaw=0): return Char(loc,yaw,shirt=w('#b04a78'),hair='#7a3a1c',style='long',skin='#eab68c')
+def davec(loc,yaw=0): return Char(loc,yaw,shirt=w('#d8833a'),style='cap',skin='#eab68c')
+def bob():
+    """Bob outside his lit house; every light on it dies behind him."""
+    town(); c=Cam(); P=bobc((6.1,2.75,.1),-88); lp=held(P,.9); lp.show('browse','#cfe0ff',16); S=[q for q in switches() if q[0].x>3 and q[0].y<9]; fl=light('AREA',(3.4,1.9,2.9),30,'#9db8ff',1.2,target=(6.1,2.75,1.7)); fl.visible_camera=False
+    def u(t,T,k):
+        x=T-AT['bob']; on=x<0 or .07<x<.13 or .2<x<.24
+        for p,f in S: f(on)
+        lp.show('browse','#cfe0ff',16 if on else 0,1.0 if on else .0)
+        q=ss(x,.12,.35); P.pose(**HOLD,head=(13*(1-q)-4*q,3*math.sin(t*2.2)*(1-q)+34*q*(1-ss(x,.55,.75)),0),hipz=.82+.006*math.sin(t*5)); P.face('neutral' if x<0 else 'shock',0,blink=blink(t,.6),look=(0,-1*(1-q)))
+        c.look(lerp((2.6,2.3,2.0),(3.15,2.4,1.95),ss(k)),(6.6,3.05,1.95),33,shake=.02*q,time=T)
+    return u
+def linda():
+    """Linda on her porch; the front door pops out of existence, the knob stays."""
+    H=town(); c=Cam(); r,d=H[0]; P=lindac((-7.75,.95,.2),78); lp=held(P,.9); lp.show('browse','#cfe0ff',16); S=mat('#f4f6fb',1); pf=[ball((1,1,1),(0,0,-9),S,seg=14) for _ in range(12)]; rn=random.Random(5); pp=[(rn.uniform(-.6,.6),rn.uniform(.1,2.1),rn.uniform(.25,.5)) for _ in pf]
+    wl=box((1.45,.2,2.34),(0,-.04,1.3),mat('#6f8aa5',.7,kind='clap',scale=1.5,bump=.5),.005,r); pl=light('POINT',(-7.5,2.0,2.2),24,'#ffc27a',.3); pl.visible_camera=False; fl=light('AREA',(-4.6,.5,2.9),26,'#ffdcb8',1.2,target=(-7.7,1.2,1.5)); fl.visible_camera=False
+    door=[x for x in d.children if x.type=='MESH']
+    def u(t,T,k):
+        x=T-AT['linda']; gone=x>=0; door[0].hide_render=gone; wl.hide_render=not gone
+        for o,(a,z,s) in zip(pf,pp): q=max(0,x); v=s*min(1,q*12)*max(0,1-q*2.6); o.scale=(max(.001,v),)*3; o.location=(-8.7+q*1.1,2+a*(1+q),.3+z+q*.5) if 0<x<.4 else (0,0,-9)
+        q=ss(x,.12,.34); P.pose(**HOLD,head=(13*(1-q)-3*q,3*math.sin(t*2)*(1-q)+62*q,0),twist=16*q,hipz=.82+.006*math.sin(t*5)); P.face('neutral' if x<.1 else 'shock',.55*q,blink=blink(t,.5),look=(0,-1*(1-q)))
+        c.look(lerp((-3.55,.75,2.05),(-4.1,.95,2.0),ss(k)),(-8.1,1.3,1.5),31,shake=.05*max(0,1-abs(x)*6),time=T)
+    return u
+def dave2():
+    """Dave under a street lamp. Then no Dave: just the cap and the laptop in the snow."""
+    town(); c=Cam(); P=davec((2.35,6.0,0),-4); lp=held(P,.9); lp.show('browse','#cfe0ff',16); rd=mat('#c8322a',.85); cap=empty((2.25,5.75,.12),rot=(0,-9,25)); ball((.72,.72,.56),(0,0,.1),rd,cap); box((.52,.34,.05),(0,-.42,.06),rd,.02,cap)
+    l2=Laptop((2.95,5.35,.05),24,w=.95,angle=112); l2.show('denied','#ff2a20',16); S=[q for q in switches() if abs(q[0].x-3.15)<.9 and abs(q[0].y-7)<1]; sb=mat('#eef4ff',.8,kind='noise',c2='#cfdcf2',scale=3,bump=.6)
+    for x,y,s in((2.3,5.8,1.5),(2.95,5.45,1.5)): ball((s,s,.1),(x,y,.035),sb,seg=24)
+    fl=light('AREA',(.6,2.2,3.0),34,'#ffdcb8',1.2,target=(2.3,6,1.5)); fl.visible_camera=False
+    def u(t,T,k):
+        x=T-AT['dave']; g=x>=0; hid(P.root,g); hid(cap,not g); hid(l2.root,not g); fk=not(-.16<x<-.08 or -.03<x<.06 or .3<x<.35)
+        for p,f in S: f(fk)
+        fl.data.energy=34 if fk else 4
+        if not g: a=ss(t,.5,.8); P.pose(**HOLD,head=(12-8*a,8*math.sin(t*7)*a,0),hipz=.82+.006*math.sin(t*5)); P.face('neutral' if a<.5 else 'angry',0,look=(0,-1)); c.look(lerp((1.5,2.2,2.0),(1.65,2.6,2.0),k*1.6),(2.35,6,1.75),35)
+        else: e=ss(x,0,1.2); c.look(lerp((1.65,2.6,1.9),(1.85,3.1,1.5),e),lerp((2.5,5.8,1.0),(2.6,5.6,.35),ss(x,.15,.8)),35,time=T)
+    return u
+def ask():
+    room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('browse','#cfe0ff',12); c=Cam()
+    def u(t,T,k): G.pose(**TYPE(t*1.25),head=(9,4*math.sin(t*5),0),**sit()); G.face('smug' if t>.8 else 'neutral',blink=blink(t,.35),look=(0,-.5)); c.look(lerp((1.25,-3.3,2.35),(.8,-2.6,2.15),ss(k)),(0,.2,1.75),40)
+    return u
+def email():
+    g=room(False); g['key'].data.energy=35; g['ceil'].data.energy=55; G=gary((.1,.3,0)); lp=Laptop((0,-.85,1.145),180); lp.show('closed','#ff3a30',14); c=Cam()
+    def u(t,T,k):
+        o=talk('q1',T); a=ss(t,.05,.25); G.pose(R=(50+40*a,20+22*a,60+40*a,-10),L=(50+40*a,20+22*a,60+40*a,-10),head=(-4,8*math.sin(t*10),7*a),hipz=.82+.03*a); G.face('shock',o); c.look(lerp((.3,-2.6,2.1),(.2,-2.0,2.12),ss(k)),(.08,.3,1.85),37,shake=.02,time=T)
+    return u
+def desklap(w=1.2): return Laptop((0,-.82,1.145),0,w=w,angle=100)
+def wake():
+    """Dark room. The lid lifts by itself, then the screen comes on."""
+    g=room(False); G=gary((.95,1.35,0),-22); lp=desklap(); c=Cam(); base={q:g[q].data.energy for q in('key','ceil')}; bl=light('AREA',(0,-1.5,1.7),0,'#1f7dff',1.3,target=(.5,1.3,1.8)); bl.visible_camera=False; pl=light('AREA',(-1.8,-2.6,3),26,'#6f8fe0',1.5,target=(0,0,1.4)); pl.visible_camera=False
+    def u(t,T,k):
+        x=T-AT['laptop']; op=ss(t,.35,1.25); lp.lid.rotation_euler.x=D(88-98*op); on=x>=0; pu=(1+1.3*math.exp(-max(0,x)*5)) if on else 0; fl=on and not .06<x<.11
+        lp.show('site_000','#3f95ff',(15*pu) if fl else 0,SCR*min(1.25,.75+.25*pu) if fl else 0); bl.data.energy=40*pu*fl
+        for q in base: g[q].data.energy=base[q]*.14
+        j=ss(x,0,.14); G.root.location=(lerp((.95,),(.55,),ss(x,.5,1.2))[0],lerp((1.35,),(.75,),ss(x,.5,1.2))[0],0); G.pose(R=(14+40*j,8+12*j,20+50*j),L=(14+40*j,8+12*j,20+50*j),head=(9-10*j+12*ss(x,.5,1),10,0),hipz=.80+.07*math.sin(min(1,max(0,x)/.3)*math.pi)); G.face('worried' if x<0 else 'shock' if x<.75 else 'excited',.5*j*(1-ss(x,.5,.8)),blink=blink(t,.8),look=(-.4,-.6))
+        c.look(lerp((.25,-4.0,2.7),(.05,-3.15,2.42),ss(k)),lerp((.3,.2,1.7),(.1,-.3,1.76),ss(k)),35,shake=.07*max(0,1-abs(x-.04)*6),time=T)
+    return u
+def read():
+    g=room(False); blue(g); G=gary((.12,.05,0),0); lp=desklap(); c=Cam(); pl=light('AREA',(-.2,-2.9,2.9),26,'#ffd9b0',1.2,target=(0,0,2)); pl.visible_camera=False; lp.show('site_000','#4f95ff',14,SCR)
+    def u(t,T,k):
+        a=ss(t,1.1,1.3); G.pose(R=(12,6,16),L=(12+30*a,6,16+70*a),head=(14-4*a,(-9+18*((t*.9)%1))*(1-a)+3*math.sin(t*6)*a,5*a),hipz=1.0); G.face('neutral' if t<1.1 else 'excited',.25*a,blink=blink(t,1.0),look=(.6*math.sin(t*5),-1)); c.look(lerp((.03,-3.25,2.45),(.0,-3.0,2.38),ss(k)),(.0,-.5,1.78),35)
+    return u
+def sale():
+    """Gary sees the sale; the whole town silently rises up behind him to look at it."""
+    g=room(False); blue(g); G=gary((0,-.02,0),0); lp=desklap(); c=Cam(); lp.show('site_000','#4f95ff',14,SCR); pl=light('AREA',(-.2,-2.9,2.9),30,'#ffd9b0',1.2,target=(0,0,2)); pl.visible_camera=False
+    P=[(bobc((-.82,.55,0),8),0,1.0),(lindac((.84,.5,0),-8),.14,1.0),(reporter((-.42,1.25,0),3),.3,1.25),(friend((.45,1.3,0),-3),.42,1.27)]
+    def u(t,T,k):
+        x=T-AT['crowd']; G.pose(R=(12,6,16),L=(12,6,16),head=(12-4*ss(x,.9,1.1),3*math.sin(t*3)+26*ss(x,1.0,1.2),0),hipz=1.0); G.face('excited' if x<1.0 else 'worried',.35 if t<1.0 else 0,blink=blink(t,1.15),look=(.3,-1+ss(x,.9,1.1)))
+        for n,(p,d,h) in enumerate(P): e=1-(1-min(1,max(0,(x-d)/.38)))**3; p.pose(R=(10,6,14),L=(10,6,14),head=(10,3*math.sin(t*2+n),0),hipz=h-1.75*(1-e)); p.face('shock',.3 if n%2 else 0,look=(0,-1))
+        c.look(lerp((.03,-3.1,2.45),(.0,-3.45,2.55),ss(k)),lerp((.0,-.5,1.8),(0,-.4,1.95),ss(k)),35)
+    return u
+def one():
+    """Gary asks. Behind him, nobody blinks."""
+    g=room(False); blue(g); G=gary((0,.1,0)); lp=Laptop((0,-.95,1.145),180); lp.show('site_000','#3f95ff',20,SCR); c=Cam(); P=[bobc((-.98,1.25,0),10),lindac((1.0,1.2,0),-10),reporter((-.52,2.0,0),4),friend((.6,2.05,0),-4)]; rl=light('AREA',(0,-1.6,3.4),34,'#6fa4ff',1.6,target=(0,1.8,2.2)); rl.visible_camera=False
+    def u(t,T,k):
+        x=T-VO['q2']; o=talk('q2',T); a=ss(x,-.1,.15); tw=lerp((0,),(18,),a)[0]; G.pose(R=(38*(1-a)+35*a,6+18*a,48+40*a),L=(38*(1-a)+35*a,6+18*a,48+40*a),head=(9*(1-a)-4*a,6*math.sin(t*4)*a,7*a),hipz=1.0); G.face('neutral' if a<.5 else 'excited' if x<1.72 else 'worried',o,blink=max(blink(t,.7),blink(t,3.45)),look=(0,-1*(1-a)+0))
+        q=ss(x,.9,1.3)
+        for n,p in enumerate(P): p.pose(R=(6,5,8),L=(6,5,8),head=(9*(1-q)-2*q,0,0),hipz=(1.06,1.06,1.5,1.5)[n]); p.face('neutral',0,look=(0,-1*(1-q)))
+        c.look(lerp((.15,-3.0,2.35),(.05,-2.35,2.3),ss(k)),(0,.3,2.1),32)
+    return u
+def out():
+    """The town goes dark toward the camera, holds, and flickers back on exactly as frame one."""
+    u0=town_(); cam=Cam(); S=switches(); C1=mat('#ffe2a6',.5,emit=2.2); C0=mat('#2a3350',.5); ck=[o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==C1][0]; D_=T1['out']-T0['out']
+    def u(t,T,k):
+        u0(t-D_,0,0); x=T-AT['dark']; z=T-AT['back']; r=70-82*(max(0,x)/1.0)**.8 if x>0 else 99; bk=(0<=z<.05) or z>=.12
+        for p,f in S: f(bk or p.y<r)
+        ck.data.materials[0]=C1 if bk or r>58 else C0; bpy.context.scene.view_settings.exposure=.85 if bk else .85-.75*ss(x,0,1.0)
+        e=ss(k); cam.look(lerp((.55,-7.2,5.4),(.9,-8.5,6.8),e),(0,16,lerp((3.1,),(3.4,),e)[0]),32)
+    return u
+NIGHT=('town','bob','linda','dave2','out')
+BUILD=dict(town=town_,desk=desk,screen=screen,wait=wait,jump=jump,paper=paper,scream=scream,car=car_,reporter=rep,heli=heli_,gotta=gotta,door=door,found=found,reveal=reveal,pep=pep,what=what,site=site,good=good,man=man,crew=crew,stare=stare,dave=dave,loop=loop,bob=bob,linda=linda,dave2=dave2,ask=ask,closed=screen,email=email,wake=wake,read=read,sale=sale,one=one,out=out)
 if __name__=='__main__':
     out,W,H,spp,mode=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; os.makedirs(out,exist_ok=True)
     for a in sys.argv[6:]:
@@ -205,9 +305,9 @@ if __name__=='__main__':
         if mode=='even': todo=[f for f in todo if f%2==0]
         if mode!='still': todo=[f for f in todo if not os.path.exists(f'{out}/{f:04d}.png')]
         if not todo: continue
-        t=time.time(); reset(); SNOW.clear(); u=BUILD[n](); setup(W,H,spp,.35 if n not in('town','paper','scream','car','reporter','heli','crew','stare','dave','loop') else 0); s=bpy.context.scene
+        t=time.time(); reset(); SNOW.clear(); u=BUILD[n](); setup(W,H,spp,.35 if n not in NIGHT else 0); s=bpy.context.scene
         if SNOW: s.view_settings.exposure=.85
         for f in todo:
-            T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); SNOW and snowfall(T if n!='loop' else T-T1['loop'],s.camera); s.render.filepath=f'{out}/{n}_{fr and (f-f0)}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)
+            T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); SNOW and snowfall(T if n!='out' else T-T1['out'],s.camera); s.render.filepath=f'{out}/{n}_{fr and (f-f0)}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)
             if mode!='still': os.replace(f'{out}/tmp_{f:04d}.png',f'{out}/{f:04d}.png')
         print('DONE',n,len(todo),round(time.time()-t,1),flush=True)

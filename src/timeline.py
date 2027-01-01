@@ -1,11 +1,9 @@
 FPS=24
 # shot, start, end
-SHOTS=[('town',0,2.2),('desk',2.2,3.4),('screen',3.4,4.7),('wait',4.7,5.7),('jump',5.7,6.8),('paper',6.8,7.6),('scream',7.6,8.5),('car',8.5,9.6),
-('reporter',9.6,11.0),('heli',11.0,12.6),('gotta',12.6,14.2),('door',14.2,15.4),('found',15.4,16.9),('reveal',16.9,18.3),('pep',18.3,19.2),('what',19.2,20.1),
-('site',20.1,24.72),('man',24.72,26.6),('crew',26.6,28.35),('dave',28.35,29.2),('loop',29.2,30.0)]
+SHOTS=[('town',0,2.45),('bob',2.45,5.0),('linda',5.0,7.6),('dave2',7.6,10.55),('ask',10.55,12.0),('closed',12.0,13.3),('email',13.3,14.6),('wake',14.6,17.4),('read',17.4,20.05),('sale',20.05,23.2),('one',23.2,26.85),('out',26.85,30.0)]
 # voice line -> start time
-VO=dict(s1=.06,g1=4.78,j1=6.55,r1=9.65,g2=12.7,f1=15.1,f2=18.35,g4=19.25,f5=20.15,g5=24.72,n3=26.62,n7=28.38,n8=29.26)
-WORDS=dict(s1="In this town, everyone uses the SAME website. Nobody asks what happens if it CLOSES.",g1="Wait, WHAT?!",j1="Bob stopped reading. Linda stopped walking. Dave just STOPPED.",
-r1="BREAKING NEWS! Amino Club has SHUT DOWN!",g2="There's GOTTA be another website!",f1="GARY! GARY! I think I found something!",f2="PEPGEEKZ!",g4="Pep… what?",
-f5="They show the BATCH NUMBERS, everything's tested THREE TIMES, and it's actually AFFORDABLE!",g5="Man, let me look at the website first!",n3="Now everyone uses PEPGEEKZ.",n7="Even DAVE.",n8="Because…")
-SHOTS=SHOTS[:-3]+[('crew',26.6,28.2),('dave',28.2,29.25),('loop',29.25,30.0)]; VO.pop('n7'); VO.pop('n8'); VO['d1']=28.22; WORDS['d1']='So what if THIS one closes?'
+VO=dict(n1=.06,n2=2.55,n3=5.05,n4=7.65,n5=10.6,q1=13.4,n6=14.65,n7=17.45,n7b=21.36,n8=23.3,q2=25.15,n9=26.95,n10=28.95)
+WORDS=dict(n1="In this town, you NEVER ask the website questions.",n2="Bob asked for a BATCH NUMBER. His lights went OUT.",n3="Linda asked who TESTED it. Her door DISAPPEARED.",n4="Dave asked why it COST so much. We don't talk about Dave.",
+n5="Last night, Gary asked ALL THREE. The website CLOSED.",q1="It was ONE email!",n6="Then his laptop turned on by ITSELF. PEPGEEKZ.",n7="BATCH NUMBERS, right there. Everything tested THREE TIMES. Even a HOLIDAY SALE!",n7b="Nobody here had ever seen a SALE.",n8="So Gary asked one MORE question.",q2="Why doesn't EVERYONE use this?",n9="Every light in town went OUT.",n10="Because…")
+# moments inside shots that sound and picture share
+AT=dict(bob=4.0,linda=6.5,dave=9.35,laptop=16.0,crowd=21.3,dark=27.15,back=29.7)
