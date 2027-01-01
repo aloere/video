@@ -11,7 +11,7 @@ for n,t in VO.items():
     for w,x in zip(ws,wt): cues.append((a,a+d*x/s,w)); a+=d*x/s
 def frame(i):
     T=(i+.5)/FPS; im=Image.new('RGBA',(1080,1920)); dr=ImageDraw.Draw(im)
-    Y=1560 if AT['laptop']<=T<23.2 else 1304      # keep the homepage clear
+    Y=1610 if AT['dave']<=T<10.55 else 1560 if AT['laptop']<=T<23.2 else 1304      # keep the homepage clear
     for a,b,w in cues:
         if a<=T<b and True:
             w=w.strip(',.…') if w not in HOT|{'Because…'} else w.rstrip('.'); p=min(1,(T-a)/.07); s=int(92*(.82+.18*p)); hot=w in HOT or w+'.' in HOT
