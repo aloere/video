@@ -16,9 +16,10 @@ def col(t,b,pad_top):
     c=p.crop((0,t,1105,b)); n=need-(b-t); im=Image.new('RGB',(1105,need)); top=round(n*pad_top)
     im.paste(c.crop((0,0,1105,5)).resize((1,5)).resize((1105,max(1,top))),(0,0)); im.paste(c,(0,top))
     if n-top>0: im.paste(c.crop((0,b-t-5,1105,b-t)).resize((1,5)).resize((1105,n-top)),(0,top+b-t))
-    q=np.asarray(im).astype(float)      # blend the padding into the page
-    for e in((top,) if top>1 else ())+((top+b-t,) if n-top>0 else ()):
-        lo,hi=max(0,e-26),min(need,e+34); g=np.linspace(0,1,hi-lo)[:,None,None]; w=(np.abs(g-.5)*2)**2; q[lo:hi]=q[lo:hi]*w+(q[lo][None]*(1-g)+q[hi-1][None]*g)*(1-w)
+    q=np.asarray(im).astype(float)      # padding = nearest clean row, blurred sideways
+    row=lambda y:gaussian_filter1d(q[y-2:y+3].mean(0),90,axis=0,mode='nearest')
+    if top>1: q[:top]=row(top+3)[None]
+    if n-top>0: q[top+b-t:]=row(top+b-t-4)[None]
     im=Image.fromarray(q.clip(0,255).astype('uint8'))
     return im.resize((cw,ch),Image.LANCZOS)
 l=col(330,1080,.45); r=col(1080,1999,1) if need>=919 else col(1080,1080+need,0)
