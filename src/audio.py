@@ -53,8 +53,6 @@ r=Z['reveal']; put(sfx,whoosh(.45),r+.02,1); put(sfx,verb(boom(2.2),1.8,.35),r+.
 z=sweep(300,5200,.7)*.12+f(noise(.7),2500)*(rng.random(int(.7*SR))>.985)*1.2; put(sfx,z*np.exp(-tt(.7)*3),r+.5,.8)
 put(sfx,np.sin(2*np.pi*180*tt(.2)*(1+tt(.2)*4))*np.hanning(int(.2*SR)),Z['what']+.6,.25)
 s_=Z['site']; put(sfx,whoosh(.35),s_-.1,.5)
-for a in(1.5,3.3): 
-    for i in range(7): put(sfx,key()*.6,s_+a+i*.12,.35,.2)            # scroll ticks
 put(sfx,whoosh(.5),Z['loop']-.2,.3)
 # --- score: supplied ominous drone (trimmed before the watermark jingle)
 bg,_=sf.read(os.path.dirname(os.path.abspath(__file__))+'/../assets/bg_drone.wav'); bg=bg[:N]; bg=bg*np.linspace(.75,1,N)[:,None]; mus[:len(bg)]+=bg
