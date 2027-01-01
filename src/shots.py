@@ -163,15 +163,17 @@ def man():
     def u(t,T,k):
         t=min(t,1.85); T=min(T,T0['man']+1.85); o=talk('g5',T); up=ss(t,0,.2)*(1-ss(t,.8,1.0)); G.pose(R=(38+75*up,6+12*up,48-10*up),L=(38,2,50,8),head=(-2+5*ss(t,.9,1.1),4*math.sin(t*6),5*math.sin(t*4)),lean=-3,**sit()); G.face('smug' if t>1.0 else 'angry' if t<.4 else 'excited',o,look=(0,-.6*ss(t,.9,1.1))); F.pose(R=(8,6,8),L=(8,6,8),head=(0,0,8)); F.face('happy',.35 if t>1.1 else 0); c.look(lerp((.5,-2.5,2.2),(.3,-1.85,2.1),ss(k)),(-.08,.35,1.85),37)
     return u
-def crew():
+def stare(): return crew(True)
+def crew(st=False,world=True):
     """Everyone in the street with a glowing laptop; they all look up at once."""
-    town(); c=Cam(); sl=lambda x,y,yw,**k: Char((x,y,0),yw,**k)
+    if world: town()
+    c=Cam(); sl=lambda x,y,yw,**k: Char((x,y,0),yw,**k)
     P=[sl(-.02,.0,0,shirt=w('#b04a78'),hair='#7a3a1c',style='long',skin='#eab68c'),sl(-1.12,1.0,8,shirt=w('#c9a04a'),hair='#9a9a9a',style='quiff',glasses=True,skin='#eab68c',beard=True),gary((1.1,1.0,0),-8),reporter((-.55,2.7,0),4),friend((.62,2.8,0),-4),sl(-2.0,4.6,5,shirt=w('#4a6f9a'),style='curly',hair='#17100d'),sl(1.95,4.7,-5,shirt=w('#5a8a5a'),style='cap')]
     for p in P: lp=held(p,.9); lp.show('site_000','#3f95ff',15)
     def u(t,T,k):
-        q=ss(t,.92,1.02)
-        for n,p in enumerate(P): a=math.sin(t*3+n*1.7)*(1-q); p.pose(**HOLD,head=(17*(1-q)-5*q,4*a,2*a),hipz=.82+.008*math.sin(t*4+n)); p.face('neutral' if q<.5 else 'excited',0,look=(0,-1*(1-q)))
-        c.look(lerp((.25,-4.3,2.25),(.05,-3.1,2.15),ss(k)),lerp((0,1.2,2.15),(0,1.2,2.3),k),31)
+        q=ss(t,.10,.18) if st else 0
+        for n,p in enumerate(P): a=math.sin(t*3+n*1.7)*(1-q); p.pose(**HOLD,head=(17*(1-q)-5*q,4*a,2*a),hipz=.82+.008*math.sin(t*4+n)); p.face('neutral' if st else 'happy',0,look=(0,-1*(1-q)))
+        c.look(*((lerp((.05,-3.0,2.15),(.05,-2.7,2.15),k),(0,1.2,2.25)) if st else (lerp((.25,-4.3,2.25),(.1,-3.5,2.2),ss(k)),(0,1.2,2.2))),31)
     return u
 def dave():
     """Dave, still stuck in the snowbank, online on the car roof."""
@@ -181,22 +183,21 @@ def dave():
     d=Char((3.05,2.15,.92),-22,shirt=w('#d8833a'),style='cap',skin='#eab68c'); lp=held(d,.85); lp.root.location=(0,-.86,.16); lp.show('site_000','#3f95ff',6); pl=light('AREA',(1.2,-1.6,3.4),60,'#ffd2a0',1.2,target=(2.8,2,2)); pl.visible_camera=False
     lump=ball((.5,.5,.26),(3.05,2.2,3.45),sb,seg=14)
     def u(t,T,k):
-        q=ss(t,.16,.26); d.pose(**HOLD,head=(15*(1-q)-2*q,-4*q,6*q),**sit()); d.face('neutral' if q<.5 else 'excited',0,look=(0,-1+q)); lump.location=(2.98,2.08,lerp((5.6,),(3.56,),min(1,(t/.42)**2))[0])
+        o=talk('d1',T); q=ss(t,.05,.25); d.pose(**HOLD,head=(12*(1-q)-2*q+3*math.sin(t*9)*(o>.1),-10*q+6*math.sin(t*3),7*ss(t,.3,.7)),**sit()); d.face('worried',o,look=(-.5*q,-1+q)); lump.location=(2.98,2.08,lerp((5.6,),(3.56,),min(1,(max(0,t-.95)/.42)**2))[0])
         c.look(lerp((1.3,-3.5,2.1),(1.45,-3.0,2.1),k),(2.15,2.6,2.0),31,shake=.03*max(0,1-abs(t-.45)*8),time=T)
     return u
 def loop():
-    """Windows turn blue house by house while the camera settles on the exact first frame of the video."""
-    u0=town_(); cam=Cam(); HS=[]
-    for o in [x for x in bpy.data.objects if x.type=='MESH' and x.data.materials and x.data.materials[0]==mat('#ffc070',.3,emit=3)]:
-        bpy.context.view_layer.update(); o.data.materials[0]=mat('#ffc070',.3,emit=3) ; HS.append((o.matrix_world.translation.y,o))
-    bl=mat('#0838ff',.3,emit=2.6); wm=mat('#ffc070',.3,emit=3); LT=[(o.location.y,o) for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='POINT' and abs(o.data.energy-38)<1]
+    """Everyone stares, the camera whips up past the moon and lands on the exact first frame of the video."""
+    u0=town_(); A=set(bpy.data.objects); uc=crew(True,False); B=[o for o in bpy.data.objects if o not in A and o.type!='CAMERA']; cam=Cam(); N=T1['loop']-T0['loop']-1/FPS
     def u(t,T,k):
-        f=-4+62*ss(t,.02,.62)**1.3
-        for y,o in HS: o.data.materials[0]=bl if y<f else wm
-        for y,o in LT: o.data.color=col('#1450ff' if y<f else '#ffae58')[:3]; o.data.energy=420 if y<f else 38
-        u0(0,0,0); e=ss(min(1,t/(T1['loop']-T0['loop']-1/FPS))); cam.look(lerp((.5,-6.4,3.0),(.9,-8.5,6.8),e),lerp((.3,16,3.6),(0,16,3.4),e),32)
+        u0(0,0,0); uc(t,T,k); q=min(1,t/N); m=.60
+        for o in B: o.hide_render=q>m
+        if q<.42: p,a=lerp((.05,-3.0,2.15),(.05,-2.8,2.15),q/.42),(0,1.2,2.25)
+        elif q<m: e=((q-.42)/(m-.42))**2; p,a=lerp((.05,-2.8,2.15),(.4,-5,5),e),lerp((0,1.2,2.25),(2,10,18),e)
+        else: e=1-(1-(q-m)/(1-m))**3; p,a=lerp((.4,-5,5),(.9,-8.5,6.8),e),lerp((2,10,18),(0,16,3.4),e)
+        cam.look(p,a,lerp((31,),(32,),q)[0])
     return u
-BUILD=dict(town=town_,desk=desk,screen=screen,wait=wait,jump=jump,paper=paper,scream=scream,car=car_,reporter=rep,heli=heli_,gotta=gotta,door=door,found=found,reveal=reveal,pep=pep,what=what,site=site,good=good,man=man,crew=crew,dave=dave,loop=loop)
+BUILD=dict(town=town_,desk=desk,screen=screen,wait=wait,jump=jump,paper=paper,scream=scream,car=car_,reporter=rep,heli=heli_,gotta=gotta,door=door,found=found,reveal=reveal,pep=pep,what=what,site=site,good=good,man=man,crew=crew,stare=stare,dave=dave,loop=loop)
 if __name__=='__main__':
     out,W,H,spp,mode=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; os.makedirs(out,exist_ok=True)
     for a in sys.argv[6:]:
@@ -204,7 +205,7 @@ if __name__=='__main__':
         if mode=='even': todo=[f for f in todo if f%2==0]
         if mode!='still': todo=[f for f in todo if not os.path.exists(f'{out}/{f:04d}.png')]
         if not todo: continue
-        t=time.time(); reset(); SNOW.clear(); u=BUILD[n](); setup(W,H,spp,.35 if n not in('town','paper','scream','car','reporter','heli','crew','dave','loop') else 0); s=bpy.context.scene
+        t=time.time(); reset(); SNOW.clear(); u=BUILD[n](); setup(W,H,spp,.35 if n not in('town','paper','scream','car','reporter','heli','crew','stare','dave','loop') else 0); s=bpy.context.scene
         if SNOW: s.view_settings.exposure=.85
         for f in todo:
             T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); SNOW and snowfall(T if n!='loop' else T-T1['loop'],s.camera); s.render.filepath=f'{out}/{n}_{fr and (f-f0)}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)

@@ -2,7 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from timeline import *; from PIL import Image,ImageDraw,ImageFont,ImageFilter
 A=os.path.dirname(os.path.abspath(__file__))+'/../assets/'; import soundfile as sf
-HOT={'DAVE','THREE','TIMES','AFFORDABLE!','PEPGEEKZ','PRICES','CLOSES','SAME','CLOSES','STOPPED','BATCH','NUMBERS','3X','TESTED','AFFORDABLE','PRICES!','PepGeekz!','WHAT?!','NEWS!','SHUT','DOWN!','GOTTA','GARY!','PEPGEEKZ!','PepGeekz.','PepGeekz','.com','what?','website!'}
+HOT={'THIS','Amino','Club','DAVE','THREE','TIMES','AFFORDABLE!','PEPGEEKZ','PRICES','CLOSES','SAME','CLOSES','STOPPED','BATCH','NUMBERS','3X','TESTED','AFFORDABLE','PRICES!','PepGeekz!','WHAT?!','NEWS!','SHUT','DOWN!','GOTTA','GARY!','PEPGEEKZ!','PepGeekz.','PepGeekz','.com','what?','website!'}
 F=lambda s,n='NunitoBlack':ImageFont.truetype(A+f'fonts/{n}.ttf',s)
 cues=[]
 for n,t in VO.items():
@@ -12,7 +12,7 @@ for n,t in VO.items():
 def frame(i):
     T=(i+.5)/FPS; im=Image.new('RGBA',(1080,1920)); dr=ImageDraw.Draw(im)
     if 9.65<=T<12.6:
-        k=min(1,(T-9.65)/.15); x=int(-1080*(1-k)); dr.rectangle((x,1500,x+1080,1630),fill='#c4101c'); dr.rectangle((x,1630,x+1080,1700),fill='#0d1a38'); dr.text((x+40,1565),'BREAKING NEWS',font=F(88),fill='white',anchor='lm'); dr.text((x+40,1665),'SUPPLIER SHUTS DOWN  •  TOWN IN PANIC',font=F(40),fill='#ffe08a',anchor='lm')
+        k=min(1,(T-9.65)/.15); x=int(-1080*(1-k)); dr.rectangle((x,1500,x+1080,1630),fill='#c4101c'); dr.rectangle((x,1630,x+1080,1700),fill='#0d1a38'); dr.text((x+40,1565),'BREAKING NEWS',font=F(88),fill='white',anchor='lm'); dr.text((x+40,1665),'AMINO CLUB SHUTS DOWN  •  TOWN IN PANIC',font=F(40),fill='#ffe08a',anchor='lm')
     Y=1560 if 20.1<=T<24.72 else 1304      # keep the homepage clear
     for a,b,w in cues:
         if a<=T<b and True:

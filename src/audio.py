@@ -55,9 +55,9 @@ put(sfx,np.sin(2*np.pi*180*tt(.2)*(1+tt(.2)*4))*np.hanning(int(.2*SR)),Z['what']
 s_=Z['site']; put(sfx,whoosh(.35),s_-.1,.5)
 put(sfx,whoosh(.4),Z['crew']-.15,.35)
 put(sfx,fade(sum(np.sin(2*np.pi*q*tt(1.5)) for q in(55,110.4,164.8))*.12,.5,.3),Z['crew']+.05,.8)          # laptop hum
-put(sfx,boom(.6,110,45),Z['crew']+.94,.8)                                                                     # everyone looks up
-put(sfx,f(noise(.3),150,1500)*np.exp(-tt(.3)*22)+.6*boom(.3,120,60),Z['dave']+.42,.8)                           # snow lands on Dave
-for i in range(7): put(sfx,(np.sin(2*np.pi*(330*2**(i/7))*tt(.16))*.25+f(noise(.16),1500)*.10)*np.exp(-tt(.16)*18),Z['loop']+.15+i*.085,.7,(-1)**i*.5)   # windows flick on
+put(sfx,f(noise(.3),150,1500)*np.exp(-tt(.3)*22)+.6*boom(.3,120,60),Z['dave']+.9,.5)   # snow lands on Dave
+put(sfx,boom(.5,110,45),Z['loop']+.08,.8)   # everyone looks up
+put(sfx,whoosh(.45),Z['loop']+.28,.6)   # whip past the moon
 # --- score: supplied ominous drone (trimmed before the watermark jingle)
 bg,_=sf.read(os.path.dirname(os.path.abspath(__file__))+'/../assets/bg_drone.wav'); bg=bg[:N]; bg=bg*np.linspace(.75,1,N)[:,None]; mus[:len(bg)]+=bg
 # --- voices

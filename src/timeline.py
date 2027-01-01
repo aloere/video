@@ -6,5 +6,6 @@ SHOTS=[('town',0,2.2),('desk',2.2,3.4),('screen',3.4,4.7),('wait',4.7,5.7),('jum
 # voice line -> start time
 VO=dict(s1=.06,g1=4.78,j1=6.55,r1=9.65,g2=12.7,f1=15.1,f2=18.35,g4=19.25,f5=20.15,g5=24.72,n3=26.62,n7=28.38,n8=29.26)
 WORDS=dict(s1="In this town, everyone uses the SAME website. Nobody asks what happens if it CLOSES.",g1="Wait, WHAT?!",j1="Bob stopped reading. Linda stopped walking. Dave just STOPPED.",
-r1="BREAKING NEWS! The town's research supplier has SHUT DOWN!",g2="There's GOTTA be another website!",f1="GARY! GARY! I think I found something!",f2="PEPGEEKZ!",g4="Pep… what?",
+r1="BREAKING NEWS! Amino Club has SHUT DOWN!",g2="There's GOTTA be another website!",f1="GARY! GARY! I think I found something!",f2="PEPGEEKZ!",g4="Pep… what?",
 f5="They show the BATCH NUMBERS, everything's tested THREE TIMES, and it's actually AFFORDABLE!",g5="Man, let me look at the website first!",n3="Now everyone uses PEPGEEKZ.",n7="Even DAVE.",n8="Because…")
+SHOTS=SHOTS[:-3]+[('crew',26.6,28.2),('dave',28.2,29.25),('loop',29.25,30.0)]; VO.pop('n7'); VO.pop('n8'); VO['d1']=28.22; WORDS['d1']='So what if THIS one closes?'

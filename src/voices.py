@@ -1,33 +1,29 @@
-"""Kokoro voice lines. Clean takes: no pitch shifting, no trimming into the words."""
-import sys,numpy as np,soundfile as sf
-from kokoro_onnx import Kokoro
-S=sys.argv[1]; k=Kokoro(S+'/tools/kok/kokoro.onnx',S+'/tools/kok/voices.bin')
-mix=lambda a,b,w:(k.get_voice_style(a)*w+k.get_voice_style(b)*(1-w)).astype('float32')
-V=dict(nar=mix('am_michael','am_onyx',.6),gary=mix('am_puck','am_eric',.75),friend=mix('am_fenrir','am_liam',.7),rep=k.get_voice_style('am_echo'),scream=k.get_voice_style('af_bella'))
-L=dict(
-s1=('nar',1.3,"In this town, everyone uses the same website. Nobody asks what happens if it closes."),
-j1=('nar',1.3,"Bob stopped reading. Linda stopped walking. Dave just stopped."),
-g1=('gary',1.0,"Wait, what?!"),
-r1=('rep',1.2,"Breaking news! The town's research supplier has shut down!"),
-g2=('gary',1.05,"There's got to be another website!"),
-f1=('friend',1.1,"Gary! Gary! I think I found something!"),
-f2=('friend',1.0,"Pep Geeks!"),
-g4=('gary',.95,"Pep... what?"),
-f5=('friend',1.12,"They show the batch numbers, everything's tested three times, and it's actually affordable!"),
-f4=('friend',1.05,"So, are we good?"),
-g5=('gary',1.1,"Man, let me look at the website first!"),
-n3=('nar',1.25,"Now, everyone uses Pep Geeks."),
-n7=('nar',1.25,"Even Dave."),
-n8=('nar',1.05,"Because..."),
-x1=('scream',.8,"Aaaaaah!"),x2=('gary',1.0,"Ha ha ha ha ha!"))
-for id,(v,sp,t) in L.items():
-    if len(sys.argv)>2 and id not in sys.argv[2:]: continue
-    a,sr=k.create(t,voice=V[v],speed=sp,lang='en-us',trim=False); e=np.abs(a)>.012; i=np.flatnonzero(e); a=a[max(0,i[0]-int(.03*sr)):i[-1]+int(.09*sr)]
-    n=int(.012*sr); a[:n]*=np.linspace(0,1,n); n=int(.06*sr); a[-n:]*=np.linspace(1,0,n); a=a/np.abs(a).max()*.9
-    w=int(.01*sr); q=np.array([np.abs(a[j:j+w]).max() for j in range(0,len(a),w)])<.02; gaps=[]; c=0
-    for j,x in enumerate(q):
-        if x: c+=1
-        else:
-            if c>=8: gaps.append((round((j-c)/100,2),round(c/100,2)))
-            c=0
-    sf.write(f'{S}/vo/{id}.wav',a,sr); print(id,f'{len(a)/sr:.2f}s {len(t.split())/(len(a)/sr)*60:.0f}wpm pauses',gaps,flush=True)
+"""Expressive voices: Pocket TTS performing in the style of short synthetic reference reads. Best of several takes.
+usage: voices.py OUTDIR line..."""
+import sys,re,difflib,subprocess,numpy as np,soundfile as sf
+sys.path.insert(0,'/tmp/claude-0/s/117619091743/scratchpad/scripts'); from eng import *
+d='/tmp/claude-0/s/117619091743/scratchpad/tools/asr/sherpa-onnx-whisper-base.en/base.en-'; A=s.OfflineRecognizer.from_whisper(encoder=d+'encoder.int8.onnx',decoder=d+'decoder.int8.onnx',tokens=d+'tokens.txt',num_threads=2,tail_paddings=800)
+REF=dict(nar=(6,1.25,"Every winter, somebody in this town goes missing. And every winter, we all pretend that nothing happened! Funny, isn't it?"),
+gary=(5,1.25,"No way! You have got to be kidding me! Who would do that?! Oh man, oh man, this is bad. This is really, really bad!"),
+friend=(8,1.3,"Dude! Dude! You are not going to believe this! I just saw it with my own eyes! It's amazing, come on, look!"),
+rep=(7,1.25,"We interrupt this program! This is a live report from the scene, and folks, it is absolute chaos out here!"),
+dave=(7,1.3,"Uh, hey guys? I've got kind of a weird question. Is anybody else, you know, a little bit worried?"))
+L=dict(s1=('nar',"In this town, everyone uses the same website. Nobody asks what happens if it closes.",4.62),j1=('nar',"Bob stopped reading. Linda stopped walking. And Dave just stopped.",3.02),n3=('nar',"Now everyone uses Pep Geeks.",1.55),
+g1=('gary',"Wait, what?! What?!",1.15),g2=('gary',"There's gotta be another website!",1.5),g4=('gary',"Pep... what?",.85),g5=('gary',"Man, let me look at the website first!",1.85),
+r1=('rep',"Breaking news! Amino Club has shut down!",2.85),f1=('friend',"Gary! Gary! I think I found something!",1.8),f2=('friend',"Pep Geeks!",.85),f5=('friend',"They show the batch numbers, everything's tested three times, and it's actually affordable!",4.5),d1=('dave',"Wait, so what if this one closes?",1.6))
+def asr(a,sr): q=A.create_stream(); q.accept_waveform(16000,np.pad(librosa.resample(a,orig_sr=sr,target_sr=16000),(3200,8000))); A.decode_stream(q); return q.result.text.strip()
+n=lambda x:re.sub(r'[^a-z ]','',x.lower().replace('...',' ').replace('got to be','gotta be').replace('pepgeeks','pep geeks')).split()
+def cut(a,sr): i=np.flatnonzero(np.abs(a)>.015*np.abs(a).max()+.004); a=a[max(0,i[0]-int(.02*sr)):i[-1]+int(.07*sr)].copy(); m=int(.01*sr); a[:m]*=np.linspace(0,1,m); m=int(.05*sr); a[-m:]*=np.linspace(1,0,m); return a
+su,po=sup(),pock()
+for id in sys.argv[2:]:
+    who,tx,lim=L[id]; sid,sp,rt=REF[who]; ra,rs=gen(su,rt,sid,sp); c=[]
+    for tk in range(7 if lim<2 else 5):
+        for eng in ('P','S') if tk<2 else ('P',):
+            try: a,sr=gen(po,tx,0,1.0,steps=6,ref=ra,rsr=rs,temperature=.8,seed=11*tk+3) if eng=='P' else gen(su,tx,sid,1.15+.15*tk)
+            except Exception: continue
+            if len(a)<4000: continue
+            a=cut(a,sr); D=len(a)/sr; h=asr(a,sr); o=difflib.SequenceMatcher(None,n(tx),n(h)).ratio(); sd=expr(a,sr)[1]; over=max(1,D/lim)
+            c.append((3*o+.25*min(sd,5)-4*max(0,over-1.12)-.8*(over-1)+(.25 if eng=='P' else 0),eng,tk,D,round(o,2),round(sd,1),over,h,a,sr))
+    c.sort(key=lambda x:-x[0]); q=c[0]; sf.write(f'{sys.argv[1]}/{id}_raw.wav',q[8],q[9]); r=min(q[6],1.3)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',f'{sys.argv[1]}/{id}_raw.wav','-af',(f'atempo={r:.4f},' if r>1.005 else '')+'equalizer=f=3500:t=q:w=1:g=2,highshelf=f=7000:g=3','-ar','44100',f'{sys.argv[1]}/{id}.wav'])
+    print(id,q[1],'take',q[2],f'{q[3]:.2f}s tempo x{r:.2f} match {q[4]} sd {q[5]} | {q[7]}',flush=True)
