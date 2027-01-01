@@ -1,7 +1,7 @@
 """Scene 4: camera flies between four glowing brand stations."""
 from lib import *; from timeline import *
 def brand():
-    world('#020817',.8); c=Cam(); fl=mat('#050b1a',.14,.3); box((30,90,.05),(0,30,-2.3),fl,0); me=mat('#dbe7f8',.2,.7,emit=.35); bl=mat('#39a2ff',.3,emit=3.2); edge=mat('#2b9bff',.3,emit=7)
+    world('#020817',.8); c=Cam(); fl=mat('#050b1a',.14,.3); box((30,90,.05),(0,30,-2.3),fl,0); me=mat('#f2f6ff',.25,.3,emit=.55); bl=mat('#3f9dff',.3,emit=1.0); edge=mat('#f7cf63',.3,emit=2.2)
     for i in range(30):
         for x in(-3.4,3.4): box((.03,.03,9),(x-.02*i*(1 if x<0 else -1)*0,-4+i*1.9,1),mat('#1557c8',.3,emit=2.2),0)
     for i in range(34): box((7,.012,.012),(0,-6+i*1.5,-2.26),mat('#1557c8',.3,emit=1.4),0)
@@ -9,13 +9,12 @@ def brand():
     for _ in range(70): ball((.03,.03,.03),(rn.uniform(-3,3),rn.uniform(-4,40),rn.uniform(-2,4)),pt,seg=6)
     S=[('home',['PEPGEEKZ'],0,0),('batch',['BATCH','NUMBERS'],.5,-9),('tested',['3X','TESTED'],-.5,9),('price',['AFFORDABLE','PRICES'],0,0)]; st=[]
     for i,(im,lines,x,yaw) in enumerate(S):
-        r=empty((x,i*9,0),rot=(0,0,yaw)); p=empty((0,0,-.15 if i else 0),r); plane(2.5,2.5,(0,0,0),imgmat(f'{ROOT}/assets/screens/p_{im}.png',1.0),p); box((2.58,.06,2.58),(0,.04,0),mat('#8fa3bd',.25,.9),.03,p); box((2.7,.02,.02),(0,0,1.36),edge,0,p); box((2.7,.02,.02),(0,0,-1.36),edge,0,p)
-        h=empty((0,-.25,2.05),r)
+        r=empty((x,i*9,0),rot=(0,0,yaw)); p=empty((0,0,-.15 if i else 0),r); pw,ph=(2.5,2.5) if i else (3.0,5.45); p.location.z=p.location.z if i else .72; plane(pw,ph,(0,0,0),imgmat(f'{ROOT}/assets/screens/p_{im}.png' if i else f'{ROOT}/assets/site/home.png',1.0),p); box((pw+.08,.06,ph+.08),(0,.04,0),mat('#8fa3bd',.25,.9),.03,p); box((pw+.2,.02,.02),(0,0,ph/2+.11),edge,0,p); box((pw+.2,.02,.02),(0,0,-ph/2-.11),edge,0,p)
+        h=empty((0,-.25,2.25),r)
         for j,l in enumerate(lines):
-            k=j==(len(lines)-1) and i>0; sz=.5 if len(l)<9 else .36
-            if l=='3X': sz=.85
-            if i: text(l,sz,(0,0,(len(lines)-1)*.28-j*.56+(.12 if l=='3X' else 0)),bl if (l in('3X','BATCH','AFFORDABLE')) else me,h,font='OrbitronBlack',ext=.05,bev=.008)
-            else: text(l,.42,(0,0,-.2),me,h,font='OrbitronBlack',ext=.05,bev=.008)
+            k=j==(len(lines)-1) and i>0; sz=.7 if len(l)<9 else .5
+            if l=='3X': sz=1.1
+            if i: text(l,sz,(0,0,(len(lines)-1)*.36-j*.72+(.14 if l=='3X' else 0)),bl if (l in('3X','BATCH','AFFORDABLE')) else me,h,font='MontBlack',ext=.05,bev=.006)
         for q,e,cc in(((-2,-3,3),120,'#bcd9ff'),((2.2,-2.4,.5),70,'#2b7dff')): L=light('AREA',q,e,cc,1,target=(0,0,1),parent=r); L.visible_camera=False
         st.append((r,p,h))
     cut=[T for T in(VO['n4'],VO['n5'],VO['n6'])]

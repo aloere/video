@@ -184,7 +184,7 @@ class Char:
             a=empty((k*.23,0,.02),s.hips); box((.4,.42,.46),(0,0,-.2),pa,.05,a); kn=empty((0,0,-.4),a); box((.38,.4,.36),(0,0,-.15),pa,.05,kn); box((.4,.52,.13),(0,-.05,-.36),mat('#3a2a20',.5),.04,kn); s.legs[nm]=(a,kn)
         s.face(); s.pose()
     def _hair(s,style,hm,hair):
-        rnd=random.Random(hash(hair)%99+len(style)); n=s.neck
+        rnd=random.Random(sum(map(ord,hair+style))); n=s.neck
         if style=='curly':
             box((.66,.56,.26),(0,.05,.6),hm,.11,n,seg=5); box((.67,.24,.4),(0,.2,.38),hm,.08,n,seg=5)
             for i in range(150):

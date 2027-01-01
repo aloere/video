@@ -2,7 +2,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from timeline import *; from PIL import Image,ImageDraw,ImageFont,ImageFilter
 A=os.path.dirname(os.path.abspath(__file__))+'/../assets/'; import soundfile as sf
-HOT={'BATCH','NUMBERS','3X','TESTED','AFFORDABLE','PRICES!','PepGeekz!','WHAT?!','NEWS!','SHUT','DOWN!','GOTTA','GARY!','PEPGEEKZ!','PepGeekz.','PepGeekz','.com','what?','website!'}
+HOT={'SAME','CLOSES','STOPPED','BATCH','NUMBERS','3X','TESTED','AFFORDABLE','PRICES!','PepGeekz!','WHAT?!','NEWS!','SHUT','DOWN!','GOTTA','GARY!','PEPGEEKZ!','PepGeekz.','PepGeekz','.com','what?','website!'}
 F=lambda s,n='NunitoBlack':ImageFont.truetype(A+f'fonts/{n}.ttf',s)
 cues=[]
 for n,t in VO.items():
@@ -14,8 +14,8 @@ def frame(i):
     if 8.75<=T<11.9:
         k=min(1,(T-8.75)/.15); x=int(-1080*(1-k)); dr.rectangle((x,1500,x+1080,1630),fill='#c4101c'); dr.rectangle((x,1630,x+1080,1700),fill='#0d1a38'); dr.text((x+40,1565),'BREAKING NEWS',font=F(88),fill='white',anchor='lm'); dr.text((x+40,1665),'SUPPLIER SHUTS DOWN  •  TOWN IN PANIC',font=F(40),fill='#ffe08a',anchor='lm')
     for a,b,w in cues:
-        if a<=T<b and T<27.8:
-            w=w.strip(',.…') if w not in HOT else w.rstrip('.'); p=min(1,(T-a)/.07); s=int(92*(.82+.18*p)); hot=w in HOT or w+'.' in HOT
+        if a<=T<b and (T<27.8 or w=='Because…'):
+            w=w.strip(',.…') if w not in HOT|{'Because…'} else w.rstrip('.'); p=min(1,(T-a)/.07); s=int(92*(.82+.18*p)); hot=w in HOT or w+'.' in HOT
             sh=Image.new('RGBA',im.size); ImageDraw.Draw(sh).text((540,1310),w,font=F(s),fill=(0,0,0,210),anchor='mm',stroke_width=12,stroke_fill=(0,0,0,210)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
             ImageDraw.Draw(im).text((540,1304),w,font=F(s),fill='#ffd84a' if hot else 'white',anchor='mm',stroke_width=7,stroke_fill='#23262e')
     return im

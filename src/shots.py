@@ -125,7 +125,7 @@ def found():
 def reveal():
     g=room(False); F=friend((-.45,.7,0),4); lp=held(F,1.1); c=Cam(); bl=light('AREA',(-.3,-1.3,1.6),0,'#1f7dff',1.5); bl.rotation_euler=(D(90),0,0); bl.visible_camera=False; b2=light('POINT',(0,-2.6,2.9),0,'#2f8cff',.5)
     def u(t,T,k):
-        m=ss(t,.05,.42); lp.root.rotation_euler.z=D(180-180*m); lp.root.location=(0,-.72-.16*math.sin(m*math.pi)-.05*m,.42-.3*m); F.pose(R=(36-6*m,-4,62-14*m,6),L=(36-6*m,-4,62-14*m,6),head=(4*m,0,3*math.sin(t*6))); b=ss(t,.42,.5); pu=b*(1+1.2*math.exp(-max(0,t-.5)*4)); lp.show('pep','#2f8cff',14+30*pu,1.1+.9*pu)
+        m=ss(t,.05,.42); lp.root.rotation_euler.z=D(180-180*m); lp.root.location=(0,-.72-.16*math.sin(m*math.pi)-.05*m,.42-.3*m); F.pose(R=(36-6*m,-4,62-14*m,6),L=(36-6*m,-4,62-14*m,6),head=(4*m,0,3*math.sin(t*6))); b=ss(t,.42,.5); pu=b*(1+1.2*math.exp(-max(0,t-.5)*4)); lp.show('pep','#2f8cff',14+30*pu,.95+.3*pu)
         bl.data.energy=45*pu; b2.data.energy=90*pu
         for q in('key','ceil'): g[q].data.energy=(38,62)[q=='ceil']*(1-.75*b)
         F.face('excited',.6 if t>.4 else .2); e=ss(t,.4,1.5); c.look(lerp((-.1,-2.7,1.95),(-.35,-1.75,1.72),e),lerp((-.45,.5,1.6),(-.42,.2,1.55),e),36,shake=.12*max(0,1-abs(t-.52)*3.5),time=T)
@@ -134,7 +134,7 @@ def blue(g):
     for q in('key','ceil'): g[q].data.energy*=.3
     for p,e in(((0,-2.2,1.5),75),((-2.4,-1.5,2.6),35)): x=light('AREA',p,e,'#1f7dff',1.5,target=(0,.6,1.7)); x.visible_camera=False
 def pep():
-    g=room(False); blue(g); F=friend((-.45,.7,0),4); G=gary((.62,.95,0),-12); c=Cam(); lp=held(F); lp.root.rotation_euler.z=0; lp.root.location.z=.24; lp.show('pep','#2f8cff',20,1.5)
+    g=room(False); blue(g); F=friend((-.45,.7,0),4); G=gary((.62,.95,0),-12); c=Cam(); lp=held(F); lp.root.rotation_euler.z=0; lp.root.location.z=.24; lp.show('pep','#2f8cff',20,1.1)
     def u(t,T,k):
         o=talk('f2',T); F.pose(**HOLD,head=(-8*o,0,4*math.sin(t*8)),hipz=.82+.06*abs(math.sin(t*10))); F.face('excited',o); G.pose(R=(8,8,10),L=(8,8,10),head=(8,-14,0)); G.face('worried',0,blink=blink(t,.5)); c.look(lerp((.1,-2.75,2.0),(0,-2.35,2.0),ss(k)),(-.02,.7,1.72),34)
     return u
@@ -146,7 +146,7 @@ def what():
 def dive():
     g=room(False); blue(g); F=friend((-.45,.7,0),4); lp=held(F,1.1); lp.root.rotation_euler.z=0; lp.root.location=(0,-.77,.12); c=Cam()
     def u(t,T,k):
-        lp.show('pep','#2f8cff',25,1.3+2.5*k**3); F.pose(R=(30,-4,48,6),L=(30,-4,48,6)); F.face('excited',.4); bpy.context.view_layer.update(); p=lp.scr.matrix_world.translation; n=(lp.scr.matrix_world.to_3x3()@Vector((0,0,1))).normalized(); e=k*k*(3-2*k); c.look(Vector(p)+n*(2.0*(1-e)+.12)+Vector((.25*(1-e),0,.1*(1-e))),p,36,roll=20*e)
+        lp.show('pep','#2f8cff',25,1.1+2.5*k**3); F.pose(R=(30,-4,48,6),L=(30,-4,48,6)); F.face('excited',.4); bpy.context.view_layer.update(); p=lp.scr.matrix_world.translation; n=(lp.scr.matrix_world.to_3x3()@Vector((0,0,1))).normalized(); e=k*k*(3-2*k); c.look(Vector(p)+n*(2.0*(1-e)+.12)+Vector((.25*(1-e),0,.1*(1-e))),p,36,roll=20*e)
     return u
 def good():
     room(False); G=gary((0,.35,0)); lp=Laptop((0,-.8,1.145),180); lp.show('pep','#3f95ff',22); F=friend((-1.0,.75,0),48); c=Cam()
@@ -159,15 +159,15 @@ def man():
         t=min(t,1.62); T=min(T,T0['man']+1.62); o=talk('g5',T); up=ss(t,0,.2)*(1-ss(t,.75,.95)); G.pose(R=(38+75*up,6+12*up,48-10*up),L=(38,2,50,8),head=(-2+5*ss(t,.9,1.1),4*math.sin(t*6),5*math.sin(t*4)),lean=-3,**sit()); G.face('smug' if t>1.0 else 'angry' if t<.4 else 'excited',o,look=(0,-.6*ss(t,.9,1.1))); F.pose(R=(8,6,8),L=(8,6,8),head=(0,0,8)); F.face('happy',.35 if t>1.1 else 0); c.look(lerp((.5,-2.5,2.2),(.3,-1.85,2.1),ss(k)),(-.08,.35,1.85),37)
     return u
 def logo():
-    world('#01040c',.6); c=Cam(); me=mat('#cfdcf0',.2,.7,emit=.22); bl=mat('#2b9bff',.15,.6,emit=1.1)
-    a=text('PEPGEEKZ',.62,(0,0,.35),me,font='OrbitronBlack',ext=.07,bev=.014); a.data.materials[0]=me; b=text('.COM',.62,(0,0,-.32),bl,font='OrbitronBlack',ext=.07,bev=.014)
-    a.data.size=.52; a.data.space_character=.98
-    box((14,14,.05),(0,3,-1.15),mat('#04070f',.12,.2),0); ln=mat('#2b9bff',.3,emit=9); bars=[box((3.1,.02,.014),(0,-.05,z),ln,0) for z in(.78,-.74)]
+    world('#01040c',.6); c=Cam(); me=mat('#e8f0ff',.22,.6,emit=.3); bl=mat('#2f8dff',.15,.5,emit=.75)
+    a=text('PEPGEEKZ',.62,(0,0,.35),me,font='MontBlack',ext=.05,bev=.007); a.data.materials[0]=me; b=text('.COM',.62,(0,0,-.32),bl,font='MontBlack',ext=.05,bev=.007)
+    a.data.size=.72; b.data.size=.86; a.data.space_character=b.data.space_character=1.04; a.location.z=.42
+    box((14,14,.05),(0,3,-1.15),mat('#04070f',.12,.2),0); ln=mat('#2b9bff',.3,emit=9); bars=[box((3.1,.02,.014),(0,-.05,z),ln,0) for z in(.98,-.98)]
     for i in range(18): box((.012,.012,9),(-4.5+i*.53,5.5,1),mat('#0f4fb0',.3,emit=1.2+(i%3)),0)
     L=[light('AREA',(-3,-3,3),150,'#8fc4ff',1.2,target=(0,0,0)),light('AREA',(3,-2.5,1),90,'#1f6dff',1.5,target=(0,0,0)),light('AREA',(0,-5,2.5),260,'#dfeaff',3,target=(0,0,0))]; sw=light('AREA',(-4,-2,1.2),260,'#ffffff',.5)
     for x in L+[sw]: x.visible_camera=False
     def u(t,T,k):
-        e=1-(1-min(1,t/.35))**3; a.rotation_euler=(D(90),0,D(-70*(1-e))); a.location.y=-2.6*(1-e); q=1-(1-min(1,max(0,t-.2)/.3))**3; b.location.z=-.32-1.4*(1-q); b.scale=(max(.01,q),)*3
+        e=1-(1-min(1,t/.35))**3; a.rotation_euler=(D(90),0,D(-70*(1-e))); a.location.y=-2.6*(1-e); q=1-(1-min(1,max(0,t-.2)/.3))**3; b.location.z=-.42-1.4*(1-q); b.scale=(max(.01,q),)*3
         for o in bars: o.scale.x=max(.01,ss(t,.3,.7))
         sx=-4+8*ss(t,.35,1.2); sw.location=(sx,-2,1.2); sw.rotation_euler=(Vector((sx*.25,0,0))-sw.location).to_track_quat('-Z','Y').to_euler(); c.look((0,-5.9+.35*k,.25),(0,0,.02),34,shake=.1*max(0,1-t*4),time=T)
     return u
@@ -183,6 +183,7 @@ if __name__=='__main__':
         if mode!='still': todo=[f for f in todo if not os.path.exists(f'{out}/{f:04d}.png')]
         if not todo: continue
         t=time.time(); reset(); u=BUILD[n](); setup(W,H,spp,.35 if n not in('town','paper','scream','car','reporter','heli','logo') else 0); s=bpy.context.scene
+        if n in('brand','logo'): s.view_settings.look='None'; s.view_settings.view_transform='Standard'; s.view_settings.exposure=0
         for f in todo:
             T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); s.render.filepath=f'{out}/{n}_{fr and (f-f0)}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)
             if mode!='still': os.replace(f'{out}/tmp_{f:04d}.png',f'{out}/{f:04d}.png')

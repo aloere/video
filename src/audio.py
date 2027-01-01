@@ -55,43 +55,24 @@ z=sweep(300,5200,.7)*.12+f(noise(.7),2500)*(rng.random(int(.7*SR))>.985)*1.2; pu
 put(sfx,np.sin(2*np.pi*60*tt(2.6))*.1*np.exp(-tt(2.6)*.6),17.1,.8); put(sfx,(np.sin(2*np.pi*180*tt(.2)*(1+tt(.2)*4)))*np.hanning(int(.2*SR)),19.45,.25)
 # --- scene 4
 put(sfx,whoosh(.75,200,9000),19.7,1.3); put(sfx,verb(boom(1.6),1.4,.3),20.38,1)
-for i,c in enumerate((21.3,22.65,23.95)): put(sfx,whoosh(.35),c-.2,.8,(-1)**i*.4); put(sfx,boom(.5,110,45),c,.5)
+for i,c in enumerate((21.25,22.6,23.8)): put(sfx,whoosh(.35),c-.2,.8,(-1)**i*.4); put(sfx,boom(.5,110,45),c,.5)
 for i in range(22): q=rng.choice([1568,1865,2093,2489,3136]); put(sfx,np.sin(2*np.pi*q*tt(.05))*np.exp(-tt(.05)*70),20.6+i*.19,.1,rng.uniform(-.8,.8)); 
 for i in range(10): put(sfx,key(),22.55+i*.09,.5,.3)
 # --- scene 5
 put(sfx,whoosh(.45)[::-1].copy(),24.85,.8); put(sfx,voice('x2'),27.02,.45,-.3); put(sfx,sweep(600,40,.5,.6)*.5*np.exp(-tt(.5)*2),27.62,.8); put(sfx,verb(boom(2.1),2,.4),27.8,1.25)
 st=sum(np.sin(2*np.pi*q*tt(1.9)+.3*np.sin(2*np.pi*q*2*tt(1.9)))*np.exp(-tt(1.9)*1.6) for q in(146.8,220,293.7,440,587.3))*.09; put(sfx,verb(st,1.5,.4),28.0,1)
-# --- score: pluck groove day / tension / neon
-def pluck(q,d=.35): t=tt(d); return (np.sin(2*np.pi*q*t)+.35*np.sin(4*np.pi*q*t)+.15*np.sin(6*np.pi*q*t))*np.exp(-t*9)*.35
-mid=lambda m:440*2**((m-69)/12)
-for i in range(18):
-    t=i*.15
-    if t<2.68: put(mus,pluck(mid([60,64,67,72,67,64,65,69,72,77,72,69][i%12])),t,.5,(-1)**i*.3)
-    if i%4==0 and t<2.6: put(mus,pluck(mid([48,53,48][(i//6)%3]),.5),t,.7)
-def pulse(a,b,bpm,notes,g=.5,drum=True):
-    st=60/bpm/2; i=0; t=a
-    while t<b-.05:
-        x=tt(st*.95); q=mid(notes[i%len(notes)]); saw=2*((q*x)%1)-1; put(mus,fade(f(saw,None,900)*np.exp(-x*7),.003,.02),t,g)
-        if drum and i%2==0: put(mus,sweep(130,45,.18)*np.exp(-tt(.18)*16),t,g*1.3)
-        if drum and i%4==2: put(mus,f(noise(.14),900,7000)*np.exp(-tt(.14)*26),t,g*.45)
-        if drum: put(mus,f(noise(.03),7000)*np.exp(-tt(.03)*120),t,g*.3)
-        t+=st; i+=1
-def pad(a,b,ns,g): x=tt(b-a); put(mus,fade(f(sum(2*((mid(n)*(1+d)*x)%1)-1 for n in ns for d in(-.003,.003)),None,700)*.12,.3,.3),a,g)
-pad(3.5,6.0,(38,45,50),.6); pulse(6.5,13.4,152,[38,38,41,38,44,43,41,38],.42); pad(6.5,13.4,(50,53,56),.35)
-pad(13.6,16.5,(43,50,55,58),.5); pulse(14.4,16.4,120,[43,43,46,43],.25,False); pad(16.9,19.8,(38,45,50,57),.7); pulse(20.4,24.95,128,[38,38,50,38,41,41,53,45],.62); pad(20.4,24.95,(50,57,60,65),.6)
-for i in range(18): put(mus,pluck(mid([62,65,69,74,72,69][i%6]),.3),20.4+i*.234,.32,(-1)**i*.5)
-for i in range(13): put(mus,pluck(mid([60,64,67,72,67,64][i%6])),25.05+i*.2,.34,(-1)**i*.3)
-pad(27.8,29.9,(38,50,57,62),.7)
+# --- score: supplied ominous drone (trimmed before the watermark jingle)
+bg,_=sf.read(os.path.dirname(os.path.abspath(__file__))+'/../assets/bg_drone.wav'); bg=bg[:N]; bg=bg*np.linspace(.75,1,N)[:,None]; mus[:len(bg)]+=bg
 # --- voices
 for n,t in VO.items():
     x=comp(f(voice(n),90),3.0 if n in('g1','r1','r2','g2','f1','f2') else 2.0)
     if n in('r1','r2'): x=comp(f(x,250,6500),2)
     x/=np.sqrt((x[np.abs(x)>.05]**2).mean()); x*=.17
-    if n[0]=='n': x=verb(x,.9,.10)
+    if n[0] in 'nsj': x=verb(x,.9,.10)
     elif n!='r1' and n!='r2': x=verb(x,.35,.08)
     put(vo,x,t,1,{'f':-.08}.get(n[0],0))
 e=np.sqrt(fftconvolve((vo.sum(1))**2,np.ones(4800)/4800,'same').clip(0)); duck=1-.55*np.clip(e/.12,0,1)
-def rmsn(x,l): a=np.abs(x).max(1); return x*l/np.sqrt((x[a>.01]**2).mean())
-mix=vo+rmsn(mus,.055)*duck[:,None]+sfx*.30*(1-.45*np.clip(e/.12,0,1))[:,None]
-g=np.ones(N); i=int(6.06*SR); mix=np.tanh(mix*1.15)*.9; n=int(.25*SR); mix[-n:]*=np.linspace(1,0,n)[:,None]
+def rmsn(x,l): return x*l/np.sqrt((x**2).mean())
+mix=vo+rmsn(mus,.075)*duck[:,None]+sfx*.30*(1-.45*np.clip(e/.12,0,1))[:,None]
+g=np.ones(N); i=int(6.06*SR); mix=np.tanh(mix*1.15)*.9; n=int(.04*SR); mix[-n:]*=np.linspace(1,0,n)[:,None]
 sf.write(sys.argv[1],mix,SR)
