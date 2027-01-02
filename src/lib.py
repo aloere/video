@@ -279,24 +279,34 @@ def tree(loc,s=1,c='#4f8a3a'):
 def pine(loc,s,c='#2f5138'):
     r=empty(loc); r.scale=(s,)*3
     for i in range(4): cyl(.8-.17*i,1.0,(0,0,.9+.55*i),mat(c,.95),r,r2=.04,seg=9,bev=0)
+BIG=0     # 1 = doors, houses, cars and lamps sized to the 2.6-tall characters
 def house(loc,yaw,c,door='#8a2a20',lit=0,w=4.6):
-    r=empty(loc,rot=(0,0,yaw)); cl=mat(c,.7,kind='clap',scale=1.5,bump=.5); wh=mat('#eee8da',.6); rf=mat('#eef3fb',.8,kind='noise',c2='#cdd9ec',scale=2.5,bump=.5)
-    box((w,4,3.9),(0,2,1.95),cl,.02,r)
+    dw=1.3 if BIG else .9; px=.95 if BIG else .75; r=empty(loc,rot=(0,0,yaw)); r.scale=(1.5 if BIG else 1,)*3; cl=mat(c,.7,kind='clap',scale=1.5,bump=.5); wh=mat('#eee8da',.6); rf=mat('#eef3fb',.8,kind='noise',c2='#cdd9ec',scale=2.5,bump=.5)
+    if BIG:      # real hallway behind the door
+        sw=(w-dw)/2; iw=mat('#d9b98a',.9)
+        for k in(-1,1): box((sw,4,3.9),(k*(dw/2+sw/2),2,1.95),cl,.02,r); box((.02,3.4,2.0),(k*(dw/2-.005),1.75,1.2),iw,0,r)
+        box((dw+.02,4,1.7),(0,2,3.05),cl,0,r); box((dw,3.4,.02),(0,1.75,2.195),iw,0,r); box((dw,3.9,.2),(0,1.95,.1),mat('#7a4a26',.5,kind='planks',c2='#5e3618',scale=1),0,r); box((dw,.05,2.0),(0,3.4,1.2),mat('#ffb868',.9,emit=.45),0,r)
+    else: box((w,4,3.9),(0,2,1.95),cl,.02,r)
     me=bpy.data.meshes.new('r'); a=w/2+.25
     me.from_pydata([(-a,-.3,3.85),(a,-.3,3.85),(a,4.3,3.85),(-a,4.3,3.85),(-a,2,5.5),(a,2,5.5)],[],[(0,1,5,4),(2,3,4,5),(0,4,3),(1,2,5),(0,3,2,1)]); _obj('r',me,r,(0,0,0),(0,0,0),rf)
     box((w+.3,.12,.16),(0,-.25,3.85),wh,.02,r); box((w+.2,1.4,.2),(0,-.7,.1),mat('#a08a6c',.7,kind='planks',c2='#8d775b',scale=1),.02,r); box((w+.3,1.5,.12),(0,-.7,2.45),wh,.02,r); box((w+.34,1.54,.13),(0,-.7,2.56),rf,.05,r); box((1.2,.5,.1),(0,-1.6,.05),wh,.02,r)
-    for x in(-w/2,-.75,.75,w/2): box((.12,.12,2.3),(x,-1.3,1.3),wh,.02,r)
+    for x in(-w/2,-px,px,w/2): box((.12,.12,2.3),(x,-1.3,1.3),wh,.02,r)
     for sgn in(-1,1):
-        for z in(.95,.3): box((w/2-.75,.06,.06),(sgn*(w/4+.375),-1.3,z),wh,.01,r)
-        for i in range(8): box((.045,.045,.62),(sgn*(.9+i*(w/2-.9)/8),-1.3,.62),wh,0,r)
+        for z in(.95,.3): box((w/2-px,.06,.06),(sgn*(w/4+px/2),-1.3,z),wh,.01,r)
+        for i in range(8): box((.045,.045,.62),(sgn*(px+.15+i*(w/2-px-.15)/8),-1.3,.62),wh,0,r)
     gl=mat('#ffc070',.3,emit=3) if lit else mat('#8fb6cf',.08,.2)
     def win(x,z,ww=.7,hh=.95):
         box((ww+.2,.08,hh+.2),(x,-.02,z),wh,.02,r); box((ww,.1,hh),(x,-.03,z),gl,.005,r); box((.04,.12,hh),(x,-.035,z),wh,0,r); box((ww,.12,.04),(x,-.035,z),wh,0,r)
     for x in(-w*.32,w*.32): win(x,1.35); win(x,3.1)
-    win(0,3.1); box((1.15,.08,2.15),(0,-.02,1.25),wh,.02,r)
-    box((.9,.02,2.0),(0,-.06,1.2),mat('#120d0a',.9),0,r); d=empty((-.45,-.09,.2),r); box((.9,.07,2.0),(.45,0,1.0),mat(door,.45),.02,d); ball((.08,.08,.08),(.8,-.06,.95),mat('#c8963c',.25,.9),d,seg=12); return r,d
+    win(0,3.1)
+    if BIG:
+        for k in(-1,1): box((.13,.1,2.13),(k*(dw/2+.06),-.02,1.24),wh,.02,r)
+        box((dw+.29,.13,.14),(0,-.02,2.27),wh,.02,r)
+    else: box((dw+.25,.08,2.15),(0,-.02,1.25),wh,.02,r)
+    if not BIG: box((dw,.02,2.0),(0,-.06,1.2),mat('#120d0a',.9),0,r)
+    d=empty((-dw/2,.02 if BIG else -.09,.2),r); box((dw,.07,2.0),(dw/2,0,1.0),mat(door,.45),.02,d); ball((.08,.08,.08),(dw-.1,-.06,.95),mat('#c8963c',.25,.9),d,seg=12); return r,d
 def car(loc,yaw,c):
-    r=empty(loc,rot=(0,0,yaw)); p=mat(c,.22,.15); gl=mat('#1c2a36',.05,.3); dk=mat('#15161a',.7)   # drives toward -Y
+    r=empty(loc,rot=(0,0,yaw)); r.scale=(1.4 if BIG else 1,)*3; p=mat(c,.22,.15); gl=mat('#1c2a36',.05,.3); dk=mat('#15161a',.7)   # drives toward -Y
     body=empty((0,0,0),r); box((1.9,4.0,.62),(0,0,.66),p,.14,body,seg=4); box((1.62,2.0,.62),(0,.25,1.2),p,.16,body,seg=4,taper=.86); box((1.46,2.04,.4),(0,.25,1.2),gl,.08,body,taper=.9); box((1.66,1.5,.4),(0,.28,1.2),gl,.08,body,taper=.9)
     for x in(-.65,.65): ball((.34,.1,.24),(x,-2.0,.72),mat('#fff4d0',.2,emit=1.2),body); box((.3,.06,.16),(x,2.0,.74),mat('#d01818',.3,emit=.8),.02,body)
     box((1.9,.14,.16),(0,-2.0,.44),mat('#c8ccd2',.25,.9),.04,body); box((1.9,.14,.16),(0,2.0,.44),mat('#c8ccd2',.25,.9),.04,body)
@@ -305,18 +315,18 @@ def car(loc,yaw,c):
         for y in(-1.25,1.25): w=empty((x,y,.36),r); cyl(.36,.26,(0,0,0),dk,w,rot=(0,90,0),bev=.04); cyl(.2,.28,(0,0,0),mat('#c8ccd2',.3,.8),w,rot=(0,90,0),seg=6); wh.append(w)
     return r,body,wh
 def streetlamp(loc,flip=1,lit=0):
-    r=empty(loc); m=mat('#23282e',.5,.5); cyl(.07,4,(0,0,2),m,r); tube([(0,0,3.9),(0,0,4.3),(.5*flip,0,4.4),(.8*flip,0,4.15)],.035,m,r); cyl(.34,.2,(.8*flip,0,4.05),m,r,r2=.1,bev=0); ball((.2,.2,.2),(.8*flip,0,3.93),mat('#ffd9a0',.3,emit=8 if lit else .3),r)
+    r=empty(loc); r.scale=(1.35 if BIG else 1,)*3; m=mat('#23282e',.5,.5); cyl(.07,4,(0,0,2),m,r); tube([(0,0,3.9),(0,0,4.3),(.5*flip,0,4.4),(.8*flip,0,4.15)],.035,m,r); cyl(.34,.2,(.8*flip,0,4.05),m,r,r2=.1,bev=0); ball((.2,.2,.2),(.8*flip,0,3.93),mat('#ffd9a0',.3,emit=8 if lit else .3),r)
 # ---------- sets ----------
 def room(day=True):
     """Gary's room. Gary sits at (0,.35) facing -Y; door and window in back wall y=2.8"""
     g={}; wm=mat('#8a4a34' if 0 else '#6f7d58',.85,kind='noise',c2='#68764f',scale=18,bump=.08)
     box((7,7.6,.1),(0,-.9,-.05),mat('#6b3a1e',.28,kind='planks',c2='#55290f',scale=1,bump=.25),0)
     box((7,7.6,.1),(0,-.9,3.75),mat('#d8c6a4',.9),0)
-    wall(-3.2,3.2,3.7,[(-2.15,-.95,0,2.65),(.95,2.35,1.15,2.75)],wm,2.8,wains=(-1,))
+    wall(-3.2,3.2,3.7,[(-2.6 if BIG else -2.15,-.75 if BIG else -.95,0,3.0 if BIG else 2.65),(.95,2.35,1.15,2.75)],wm,2.8,wains=(-1,))
     wall(-4.6,2.8,3.7,[],wm,-3.2,'Y',wains=(1,)); wall(-4.6,2.8,3.7,[],wm,3.2,'Y',wains=(-1,)); wall(-3.2,3.2,3.7,[],wm,-4.6,wains=(1,))
     t=mat('#efe6d2',.55)
-    for x in(-2.23,-.87): box((.16,.12,2.75),(x,2.7,1.37),t,.02)
-    box((1.6,.14,.2),(-1.55,2.69,2.76),t,.02)
+    for x in((-2.68,-.67) if BIG else (-2.23,-.87)): box((.16,.12,3.1 if BIG else 2.75),(x,2.7,1.55 if BIG else 1.37),t,.02)
+    box((2.25 if BIG else 1.6,.14,.2),(-1.675 if BIG else -1.55,2.69,3.11 if BIG else 2.76),t,.02)
     for x in(.88,2.42): box((.14,.12,1.8),(x,2.7,1.95),t,.02)
     for z in(1.1,2.82): box((1.75,.18,.13),(1.65,2.68,z),t,.02)
     box((.05,.06,1.6),(1.65,2.78,1.95),t,.005); box((1.4,.06,.05),(1.65,2.78,1.95),t,.005)
@@ -324,7 +334,7 @@ def room(day=True):
     for x in(.78,2.52):
         for i in range(5): box((.1,.09,2.0),(x-.16+i*.08,2.55-.025*(i%2),1.95),cu,.04)
     tube([(.45,2.55,2.98),(2.85,2.55,2.98)],.025,mat('#3a2114',.4)) if 0 else cyl(.025,2.5,(1.65,2.55,2.98),mat('#3a2114',.4),rot=(0,90,0))
-    d=empty((-2.14,2.75,0)); dm=mat('#234a36',.42); box((1.16,.08,2.62),(.59,0,1.31),dm,.01,d)
+    d=empty((-2.59 if BIG else -2.14,2.75,0)); d.scale=(1.55,1,1.13) if BIG else (1,1,1); dm=mat('#234a36',.42); box((1.16,.08,2.62),(.59,0,1.31),dm,.01,d)
     for z,h in((.75,.8),(1.9,.95)):
         for x in(.34,.84): box((.36,.11,h),(x,0,z),mat('#1d3f2e',.42),.03,d)
     ball((.1,.24,.1),(1.05,0,1.2),mat('#c8963c',.2,.9),d); g['door']=d
@@ -388,12 +398,12 @@ def town():
         for i in range(34): q=rn.uniform(.7,1.3); ball((.8*q,2.6,.42*q),(x*(3.35+rn.uniform(-.08,.1)),-10+i*2.1,.03),sb,seg=12)
     H=[]; cs=['#6f8aa5','#a98f62','#9a6254','#748a6a','#a7a193','#5f7594','#96706e','#8a7f9e']; ds=['#8a2a20','#234a36','#1f3a5c','#a8641f']; wl=mat('#ffd9a0',.3,emit=14)
     for i in range(7):
-        y=2+i*7.4; H.append(house((-9.0,y,0),90,cs[i%8],ds[i%4],lit=1)); H.append(house((9.0,y+1.5,0),-90,cs[(i+3)%8],ds[(i+1)%4],lit=1))
-        (bare if i%2 else spruce)((-6.9,y+3.7,0),1.25); (spruce if i%2 else bare)((6.9,y+5.2,0),1.2)
+        y=2+i*(9.6 if BIG else 7.4); hx=10.2 if BIG else 9.0; ts=1.45 if BIG else 1; H.append(house((-hx,y,0),90,cs[i%8],ds[i%4],lit=1)); H.append(house((hx,y+1.5,0),-90,cs[(i+3)%8],ds[(i+1)%4],lit=1))
+        (bare if i%2 else spruce)((-6.9,y+(4.8 if BIG else 3.7),0),1.25*ts); (spruce if i%2 else bare)((6.9,y+(6.3 if BIG else 5.2),0),1.2*ts)
         if i%2==0:
             for x,yy,fl in((-3.95,y+1.5,1),(3.95,y+5,-1)):
-                streetlamp((x,yy,0),fl,1); cyl(.35,.06,(x+.8*fl,yy,4.17),sb,r2=.1,bev=0)
-                if i<5: light('POINT',(x+.8*fl,yy,3.65),170,'#ffb868',.18)
+                streetlamp((x,yy,0),fl,1); ls=1.35 if BIG else 1; cyl(.35*ls,.06,(x+.8*fl*ls,yy,4.17*ls),sb,r2=.1,bev=0)
+                if i<5: light('POINT',(x+.8*fl*ls,yy,3.65*ls),170*ls*ls,'#ffb868',.18)
         if i<3:
             for x,yy,s in((-6.9,y,1),(6.9,y+1.5,-1)): light('POINT',(x,yy,1.9),38,'#ffae58',.25)     # porch glow on the snow
     dk=mat('#1b2a4e',1,kind='noise',c2='#13203f',scale=.3); dk2=mat('#26395f',1); tr=mat('#101c33',1)
