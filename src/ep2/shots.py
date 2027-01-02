@@ -156,6 +156,10 @@ if __name__=='__main__':
         if n in GLASS: c=s.cycles; c.max_bounces=12; c.transmission_bounces=10; c.glossy_bounces=5; c.transparent_max_bounces=12; c.sample_clamp_indirect=6
         if pr: s.view_settings.look='AgX - Medium High Contrast'
         for f in todo:
+            if mode!='still':      # several workers can share one shot
+                if os.path.exists(f'{out}/{f:04d}.png'): continue
+                try: os.close(os.open(f'{out}/{os.environ.get("RUN","r")}_{f:04d}.lock',os.O_CREAT|os.O_EXCL))
+                except FileExistsError: continue
             T=f/FPS; u(T-T0[n],T,(f-f0)/(f1-f0)); SNOW and snowfall(T,s.camera); s.render.filepath=f'{out}/{n}_{f-f0}.png' if mode=='still' else f'{out}/tmp_{f:04d}.png'; bpy.ops.render.render(write_still=True)
             if mode!='still': os.replace(f'{out}/tmp_{f:04d}.png',f'{out}/{f:04d}.png')
         print('DONE',n,len(todo),round(time.time()-t,1),flush=True)
