@@ -2,7 +2,7 @@
 import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from timeline import *; from PIL import Image,ImageDraw,ImageFont,ImageFilter; import soundfile as sf
 A=H+'/../../assets/'; F=lambda s,n='NunitoBlack':ImageFont.truetype(A+f'fonts/{n}.ttf',s); T0={s:a for s,a,b in SHOTS}
-YY=dict(phone=850,door=1130,vial1=250,vial2=250,vial3=300,open=250)
+YY=dict(phone=850,door=1130,vial1=250,vial2=250,vial3=190,open=250,told=1500)
 cues=[]
 for n,t in VO.items():
     d=sf.info(A+f'vo/{n}.wav').duration; ws=WORDS[n].split(); wt=[len(w.strip('.,!?'))+2.2+(2.5 if w[-1] in '.!?,' and i<len(ws)-1 else 0) for i,w in enumerate(ws)]; s=sum(wt); a=t

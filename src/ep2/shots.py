@@ -83,7 +83,7 @@ def phone_(A,F,c,ph):
     hd=box((.25,.3,.22),(4.78,.43,1.07),mat('#a86a42',.55,sss=.08),.05); ar=box((.32,.95,.32),(4.98,.98,1.02),mat('#7a2a1e',.9,kind='plaid',c2='#e0a860',scale=2.6,bump=.2),.06,rot=(0,0,-16))
     def u(t,T,k):
         o=talk('k8',T); m=1-(1-min(1,t/.3))**3; p2.rotation_euler=(D(-4),0,D(170*(1-m)+3*math.sin(t*1.5))); p2.location.z=1.2-.5*(1-m); hd.location.z=1.07-.5*(1-m); ar.location.z=1.02-.3*(1-m)
-        A.pose(R=(10,6,20),L=(10,6,20),head=(4,24-6*math.sin(t*2),8*ss(t,.5,.7)),lean=10*ss(t,.2,.5),**sit()); A.face('shock' if .25<t<.6 else 'worried' if t<1.5 else 'neutral',o,blink=bl(t,1.2),look=(.5,-.5)); F.pose(R=(50,0,40),L=(10,6,20),head=(2,-12,-4),**sit()); F.face('smug',0,blink=bl(t,1.6)); c.look(lerp((4.5,-1.25,1.62),(4.53,-1.0,1.58),ss(k)),(4.53,1.0,1.5),35)
+        A.pose(R=(10,6,20),L=(10,6,20),head=(4,24-6*math.sin(t*2),8*ss(t,.5,.7)),lean=10*ss(t,.2,.5),**sit()); A.face('shock' if .25<t<.6 else 'worried' if t<1.5 else 'neutral',o,blink=bl(t,1.2),look=(.5,-.5)); F.pose(R=(50,0,40),L=(10,6,20),head=(2,-12,-4),**sit()); F.face('smug',0,blink=bl(t,1.6)); c.look(lerp((4.5,-1.25,1.62),(4.52,-1.14,1.6),ss(k)),(4.53,1.0,1.45),34)
     return u
 def answer(A,F,c,ph):
     for x in ph.children_recursive: x.hide_render=True
@@ -124,7 +124,7 @@ def open_():
     g=room(False); g['ceil'].data.energy=40; r,op=carton((0,-.85,1.147),0,.95); V=kit(); N=tray(r,V,.092); gl=light('AREA',(0,-.85,1.35),0,'#4f8cff',.7); gl.rotation_euler=(D(180),0,0); gl.visible_camera=False; G=gary((0,.25,0)); c=Cam(); al((-1.2,-2.6,3.2),40,'#fff0dc',1.0,target=(0,-.85,1.5)); g['chair'].location.y=1.4
     N=N
     for i,v in enumerate(N): v.location.z=.36+.13*(i//4); v.rotation_euler.x=D(-14)
-    def u(t,T,k): a=1-(1-ss(t,.3,.75))**2; op(a); gl.data.energy=14*a; G.pose(R=(52-10*a,26*a+4,40),L=(52-10*a,26*a+4,40),head=(26,0,0)); G.face('neutral' if a<.5 else 'excited',.5*a,look=(0,-1)); c.look(lerp((0,-2.95,3.35),(.05,-2.4,3.3),ss(k)),lerp((0,-.45,1.9),(0,-.55,1.9),ss(k)),35,shake=.03*max(0,1-abs(t-.6)*5),time=T)
+    def u(t,T,k): a=1-(1-ss(t,.3,.75))**2; op(a); gl.data.energy=14*a; up=ss(t,.5,.95); [setattr(v.location,'z',.2+(.16+.13*(i//4))*up) for i,v in enumerate(N)]; G.pose(R=(52-10*a,26*a+4,40),L=(52-10*a,26*a+4,40),head=(26,0,0)); G.face('neutral' if a<.5 else 'excited',.5*a,look=(0,-1)); c.look(lerp((0,-2.95,3.35),(.05,-2.4,3.3),ss(k)),lerp((0,-.45,1.9),(0,-.55,1.9),ss(k)),35,shake=.03*max(0,1-abs(t-.6)*5),time=T)
     return u
 # ---- product shots: the exact vial and setting from the supplied picture
 def stage():
