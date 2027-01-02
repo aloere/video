@@ -121,10 +121,10 @@ def carry():
     return u
 def open_():
     """Box on Gary's desk: flaps fly open on six vials set in foam."""
-    g=room(False); g['ceil'].data.energy=40; r,op=carton((0,-.85,1.147),0,.95); V=kit(); N=tray(r,V,.092); gl=light('AREA',(0,-.85,1.35),0,'#4f8cff',.7); gl.rotation_euler=(D(180),0,0); gl.visible_camera=False; G=gary((0,.25,0)); c=Cam(); al((-1.2,-2.6,3.2),40,'#fff0dc',1.0,target=(0,-.85,1.5)); g['chair'].location.y=1.4
+    g=room(False); g['ceil'].data.energy=40; r,op=carton((0,-.85,1.147),0,.95); V=kit(); N=tray(r,V,.092); gl=light('AREA',(0,-.85,1.35),0,'#4f8cff',.7); gl.rotation_euler=(D(180),0,0); gl.visible_camera=False; G=gary((0,.62,0)); c=Cam(); al((-1.2,-2.6,3.2),40,'#fff0dc',1.0,target=(0,-.85,1.5)); g['chair'].location.y=1.8
     N=N
     for i,v in enumerate(N): v.location.z=.36+.13*(i//4); v.rotation_euler.x=D(-14)
-    def u(t,T,k): a=1-(1-ss(t,.3,.75))**2; op(a); gl.data.energy=14*a; up=ss(t,.5,.95); [setattr(v.location,'z',.2+(.16+.13*(i//4))*up) for i,v in enumerate(N)]; G.pose(R=(52-10*a,26*a+4,40),L=(52-10*a,26*a+4,40),head=(26,0,0)); G.face('neutral' if a<.5 else 'excited',.5*a,look=(0,-1)); c.look(lerp((0,-2.95,3.35),(.05,-2.4,3.3),ss(k)),lerp((0,-.45,1.9),(0,-.55,1.9),ss(k)),35,shake=.03*max(0,1-abs(t-.6)*5),time=T)
+    def u(t,T,k): a=1-(1-ss(t,.3,.75))**2; op(a); gl.data.energy=14*a; up=ss(t,.5,.95); [setattr(v.location,'z',.2+(.16+.13*(i//4))*up) for i,v in enumerate(N)]; G.pose(R=(52-10*a,26*a+4,40),L=(52-10*a,26*a+4,40),head=(14,0,0)); G.face('neutral' if a<.5 else 'excited',.5*a,look=(0,-1)); c.look(lerp((0,-2.95,3.35),(.05,-2.4,3.3),ss(k)),lerp((0,-.45,1.9),(0,-.55,1.9),ss(k)),35,shake=.03*max(0,1-abs(t-.6)*5),time=T)
     return u
 # ---- product shots: the exact vial and setting from the supplied picture
 def stage():
